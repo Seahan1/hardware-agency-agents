@@ -1,7 +1,27 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
 set -euo pipefail
 
-target="${1:-codex}"
+usage() {
+  echo 'Usage: install.sh [codex|claude-code] [--lang zh|en|all] [--role "exact skill name"]'
+}
+
+target=codex
+if [ "$#" -gt 0 ] && [[ "$1" != -* ]]; then
+  target="$1"
+  shift
+fi
+lang=all
+role=''
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --lang|--role)
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then usage >&2; exit 2; fi
+      if [ "$1" = --lang ]; then lang="$2"; else role="$2"; fi
+      shift 2 ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
 
 case "$target" in
   codex)
@@ -13,9 +33,16 @@ case "$target" in
     app_name="Claude Code"
     ;;
   *)
-    echo "Usage: install.sh [codex|claude-code]" >&2
+    usage >&2
     exit 2
     ;;
+esac
+
+case "$lang" in
+  zh|cn) roots=(hardware-agency-agents-cn hardware-design-review-validation/cn) ;;
+  en) roots=(hardware-agency-agents-en hardware-design-review-validation/en) ;;
+  all) roots=(hardware-agency-agents-cn hardware-agency-agents-en hardware-design-review-validation) ;;
+  *) usage >&2; exit 2 ;;
 esac
 
 temp_root="$(mktemp -d)"
@@ -23,17 +50,29 @@ trap 'rm -rf -- "$temp_root"' EXIT
 repo_dir="$temp_root/hardware-agency-agents"
 repo_url="${HARDWARE_AGENCY_REPOSITORY:-https://github.com/Seahan1/hardware-agency-agents.git}"
 repo_ref="${HARDWARE_AGENCY_REF:-main}"
-git clone --branch "$repo_ref" --depth 1 "$repo_url" "$repo_dir"
-cd "$repo_dir"
+git clone --bare --branch "$repo_ref" --depth 1 "$repo_url" "$repo_dir"
+git --git-dir="$repo_dir" ls-tree -r -z --name-only HEAD -- "${roots[@]}" > "$temp_root/paths"
 
-find hardware-agency-agents-cn hardware-agency-agents-en hardware-design-review-validation -name '*.md' -type f | while IFS= read -r file; do
+count=0
+while IFS= read -r -d '' file; do
+  [[ "$file" == *.md ]] || continue
+  git --git-dir="$repo_dir" cat-file blob "HEAD:$file" > "$temp_root/SKILL.md"
+  if [ -n "$role" ]; then
+    skill_name=$(awk 'NR == 1 { next } /^---\r?$/ { exit } /^name: / { sub(/^name: /, ""); sub(/\r$/, ""); print; exit }' "$temp_root/SKILL.md")
+    [ "$skill_name" = "$role" ] || continue
+  fi
   name="${file%.md}"
   name="${name//\//__}"
   name="${name// /-}"
   name="${name//:/-}"
   dir="$skills_dir/hardware-agency-agents__$name"
   mkdir -p "$dir"
-  cp "$file" "$dir/SKILL.md"
-done
+  cp "$temp_root/SKILL.md" "$dir/SKILL.md"
+  count=$((count + 1))
+done < "$temp_root/paths"
 
-echo "Installed hardware-agency-agents skills for $app_name. Restart $app_name to pick them up."
+if [ "$count" -eq 0 ]; then
+  echo "No matching skill (language: $lang, role: $role)." >&2
+  exit 1
+fi
+echo "Installed $count skill(s) for $app_name. Restart $app_name to pick them up."

@@ -34,22 +34,22 @@
 
 1. 为你的 Agent 安装 skills：
 
-   Codex：
+   macOS、Linux 或 Windows Git Bash：只为 Codex 安装中文版「高速PCB工程师」。
 
-   ```zsh
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | zsh -s -- codex
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | bash -s -- codex --lang zh --role '高速PCB工程师'
    ```
 
    安装指定版本时，可以设置 `HARDWARE_AGENCY_REF`：
 
-   ```zsh
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 zsh -s -- codex
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 bash -s -- codex
    ```
 
    Claude Code：
 
-   ```zsh
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | zsh -s -- claude-code
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | bash -s -- claude-code
    ```
 
    Windows 用户可以克隆仓库后运行 PowerShell 安装脚本：
@@ -57,10 +57,12 @@
    ```powershell
    git clone https://github.com/Seahan1/hardware-agency-agents.git
    cd hardware-agency-agents
-   .\install.ps1 codex
+   .\install.ps1 codex -Lang zh -Role '高速PCB工程师'
    ```
 
    安装到 Claude Code 时运行 `.\install.ps1 claude-code`。设置 `HARDWARE_AGENCY_REF` 可以指定分支或标签。
+
+   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配文档开头的 `name`，也适用于设计评审角色。省略角色参数会安装所选语言的全部角色；两个筛选参数都省略时，安装全部中英文角色。
 
 2. 先从下面索引里找到最接近你任务的 skill。
 3. 把这个 skill 当作主工程角色来使用。

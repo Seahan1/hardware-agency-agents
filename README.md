@@ -33,22 +33,22 @@ This repository is inspired by the organizational clarity of strong skill librar
 
 1. Install the skills for your agent:
 
-   Codex:
+   Codex on macOS, Linux or Git Bash for Windows (one English role):
 
-   ```zsh
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | zsh -s -- codex
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | bash -s -- codex --lang en --role 'High-Speed PCB Engineer'
    ```
 
    To install a tagged release, set `HARDWARE_AGENCY_REF`:
 
-   ```zsh
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 zsh -s -- codex
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 bash -s -- codex
    ```
 
    Claude Code:
 
-   ```zsh
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | zsh -s -- claude-code
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | bash -s -- claude-code
    ```
 
    On Windows, clone the repository and run the PowerShell installer:
@@ -56,10 +56,12 @@ This repository is inspired by the organizational clarity of strong skill librar
    ```powershell
    git clone https://github.com/Seahan1/hardware-agency-agents.git
    cd hardware-agency-agents
-   .\install.ps1 codex
+   .\install.ps1 codex -Lang en -Role 'High-Speed PCB Engineer'
    ```
 
    For Claude Code, run `.\install.ps1 claude-code`. Set `HARDWARE_AGENCY_REF` to install a specific branch or tag.
+
+   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including design review roles. Omit the role to install every role in the selected language. Omit both filters to install all Chinese and English roles.
 
 2. Pick the closest skill for your task from the index below.
 3. Read that skill as the primary engineering role.
