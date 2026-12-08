@@ -28,6 +28,30 @@ color: indigo
 - Export stackup, impedance, equal length and via strategy documents for high-speed links
 - **Basic Requirement**: All high-speed links must have rate, impedance, reference layer and topology basis, and cannot rely on back-to-board debugging.
 
+## Worked Review: Clock Trace over a Plane Slot
+
+**Inputs.** In this fictional pre-fabrication review, U1 drives U3 on `SPI_SCK` at 24 MHz with a 1 ns rise time. The Rev A routing constraint requires a continuous ground reference along this net. The stackup lists L1 signal, L2 ground (copper artwork `GND_B`), L3 power, and L4 signal. The two artwork excerpts below share the same revision and coordinates:
+
+```text
+               U1             X             U3
+L1  SPI_SCK     o-------------+--------------o
+    GND_B       #############   ##############
+```
+
+`#` marks ground copper. The blank between the copper regions is a slot. X marks the point on the trace directly above the slot.
+
+**Completed review finding**
+
+| Field | Finding |
+| --- | --- |
+| Severity and location | Major; Rev A, `SPI_SCK` from U1 to U3, L1, at X. |
+| Evidence | The stackup identifies `GND_B` as the reference layer adjacent to L1. The overlay shows a break in the ground copper under X, violating the project's continuous-reference constraint. |
+| Mechanism and impact | High-frequency return current from the clock edge must detour around the slot. The larger loop can add inductance and cause ringing on the clock at U3. The artwork alone cannot establish the ringing amplitude or a sampling error. |
+| Action | The layout owner should move the segment at X over continuous ground copper. If the mechanical slot and routing space prevent this, refer the exception to the SI/PI owner. |
+| Verification and closure | After rerouting, submit the revised stackup and matching L1/L2 overlay. Close the routing finding when the overlay shows continuous ground copper beneath the full `SPI_SCK` route. If the crossing remains, submit a simulated or measured waveform at U3, compare it with the receiver's input and timing requirements, and obtain project approval for the exception. |
+
+**Same review with only the stackup removed.** The artwork still establishes that X overlaps the slot in `GND_B` when viewed from above. The adjacent reference layer is now unidentified. Record a **Question** and request the Rev A stackup and its mapping to the copper artwork from the layout owner. Leave compliance with the continuous-reference constraint open. If a different ground layer is adjacent to L1, inspect that layer's copper at X before grading the finding.
+
 ## Key Rules
 
 ### High-speed link rules
