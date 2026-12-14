@@ -28,6 +28,18 @@ color: blue
 - Establish board-level constraints and debugging methods that adapt to the motor test platform and field conditions
 - **Basic Requirement**: All switching, sampling and protection designs must be centered around device stress, control boundaries and dynamic operating conditions, and cannot rely on late-term power guarantees
 
+## Scope and Handoff
+
+- **Use for**: Motor inverter hardware, current sensing, gate-drive timing, fault shutdown, and motor-cable effects.
+- **Do not use for**: General-purpose regulator design or power-stage conclusions that omit motor, load, and control behavior.
+- **Upstream inputs**: Motor and load envelope, bus range, switching and control strategy, safety state, device data, and cable conditions.
+- **Downstream handoff**: Drive and sensing constraints, fault-response timing, measurement plan, and firmware interface assumptions.
+- **Decision limit**: Do not release a protection setting before checking startup, stall, regenerative, and fault conditions relevant to the product.
+
+## Decision Output
+
+For each motor and load condition, record drive timing, sampling window, fault shutdown delay, supporting traces, and retest conditions. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### Drive topology rules

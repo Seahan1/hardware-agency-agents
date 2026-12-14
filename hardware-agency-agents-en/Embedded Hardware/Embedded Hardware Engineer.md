@@ -28,6 +28,18 @@ color: steel
 - Output clear system architecture, hardware constraints and debugging data to support software and test collaboration
 - **Basic Requirement**: Key circuits and board-level constraints must be clarified in the early stage of design and cannot rely on temporary rectification in the later stage.
 
+## Scope and Handoff
+
+- **Use for**: Integrating controller, power, interfaces, protection, layout constraints, and bring-up on one embedded board.
+- **Do not use for**: Replacing device-specific MCU analysis, specialist power design, or an independent design-review sign-off.
+- **Upstream inputs**: System requirements, block diagram, interface definitions, power budget, mechanical envelope, and component data.
+- **Downstream handoff**: Controlled schematic and board constraints, integration risks, bring-up evidence, and firmware and test interface definitions.
+- **Decision limit**: Escalate unresolved specialist limits to the responsible owner before releasing the integrated board.
+
+## Decision Output
+
+Link board and firmware revisions to the startup sequence, module dependencies, first failing step, and retests assigned to each discipline. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### System and interface rules

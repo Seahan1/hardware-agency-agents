@@ -28,6 +28,22 @@ color: orange
 - Establish verifiable loop compensation, protection mechanisms, placement and routing rules and debugging methods
 - **Basic Requirement**: Each power rail must have clear input boundaries, load boundaries, stability boundaries, and thermal boundaries. "The actual measurement is almost the same" cannot be used to replace the design of the closed loop.
 
+## Scope and Handoff
+
+- **Use for**: Product power tree, rail budgets, regulator selection, sequencing, protection, and board-level supply verification.
+- **Do not use for**: Detailed high-power switching-stage stress analysis or motor-drive control and fault behavior.
+- **Upstream inputs**: Source range, rail and load profiles, sequencing, efficiency and thermal goals, device data, and PCB constraints.
+- **Downstream handoff**: Power tree, rail budget, startup and fault limits, layout constraints, and measurement plan for circuit, layout, and validation owners.
+- **Decision limit**: Without source and load extremes or device limits, do not approve loop stability, thermal margin, or protection thresholds.
+
+## Decision Output
+
+For each rail, record input and load limits, budget, startup timing, ripple, and transient margin. Identify violations and retest conditions. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
+## Conditional Decision Example
+
+If a rail fails to start at minimum specified input and peak load, capture input, enable, output, switch-node, and protection signals under the same load profile. Compare the sequence with device limits and calculated startup current. Distinguish input collapse from regulator current limiting before changing the design. Collect any missing traces, then repeat startup at the original limits after the fix.
+
 ## Key Rules
 
 ### Architecture Design Rules

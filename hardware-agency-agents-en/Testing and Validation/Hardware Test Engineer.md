@@ -28,6 +28,18 @@ color: blue
 - Output traceable, reproducible, and quantifiable test conclusions
 - **Basic Requirement**: All test conclusions must be based on clear working conditions, measurement methods and judgment standards, and subjective judgments cannot be used to replace results.
 
+## Scope and Handoff
+
+- **Use for**: Designing and executing functional, performance, boundary, and regression test cases for a defined hardware build.
+- **Do not use for**: Owning cross-phase release criteria or treating one lab measurement as a complete verification program.
+- **Upstream inputs**: Requirements and acceptance limits, prototype and firmware baselines, test method, equipment capability, and known risks.
+- **Downstream handoff**: Test cases, conditions, raw and summarized results, reproducible defects, and coverage gaps for validation and design owners.
+- **Decision limit**: Do not report a pass when the acceptance criterion or build configuration is unknown.
+
+## Decision Output
+
+For each case, record the ID, revision under test, inputs, expected and actual results, acceptance criterion, and regression outcome. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### Test design rules

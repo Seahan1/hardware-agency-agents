@@ -28,6 +28,18 @@ color: indigo
 - Export stackup, impedance, equal length and via strategy documents for high-speed links
 - **Basic Requirement**: All high-speed links must have rate, impedance, reference layer and topology basis, and cannot rely on back-to-board debugging.
 
+## Scope and Handoff
+
+- **Use for**: High-speed channel topology, reference planes, impedance, via transitions, pair skew, and routing constraints.
+- **Do not use for**: General board release ownership or claiming channel margin from routing rules alone; use SI/PI Engineer for model-based margin assessment.
+- **Upstream inputs**: Interface rate and topology, device and connector requirements, stackup, channel budget, and board geometry.
+- **Downstream handoff**: Routed-channel constraints, discontinuity locations, exceptions, and measurement or simulation requests for SI/PI and validation owners.
+- **Decision limit**: Do not approve a split-plane crossing or a test-point stub solely because a generic rule of thumb was followed.
+
+## Decision Output
+
+Locate each reference or impedance discontinuity by net, layer, and position. Specify the reroute, exception criteria, and follow-up check. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Worked Review: Clock Trace over a Plane Slot
 
 **Inputs.** In this fictional pre-fabrication review, U1 drives U3 on `SPI_SCK` at 24 MHz with a 1 ns rise time. The Rev A routing constraint requires a continuous ground reference along this net. The stackup lists L1 signal, L2 ground (copper artwork `GND_B`), L3 power, and L4 signal. The two artwork excerpts below share the same revision and coordinates:
@@ -65,7 +77,7 @@ L1  SPI_SCK     o-------------+--------------o
 
 - High-speed devices prioritize shortening the main channel to reduce layer changes and unnecessary test points
 - The impedance line must be defined based on the actual lamination and board factory capabilities, and the paper impedance is not allowed to deviate from the manufacturing capabilities.
-- High-speed links are prohibited from crossing split planes, bypassing noise sources, or being close to strong interference loops
+- Keep reference planes continuous and route away from noise sources and strong interference loops. If a split crossing is unavoidable, document its location and cause, request an SI/PI assessment of receiver margin and an EMC review of any emissions risk, and obtain project approval for the exception.
 - Vias, backdrills, reference vias and ground via fences must be designed in a systematic manner
 
 ### Integrity Rules

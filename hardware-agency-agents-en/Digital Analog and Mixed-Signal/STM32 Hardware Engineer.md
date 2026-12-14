@@ -28,6 +28,18 @@ color: violet
 - Implement peripheral circuits and key layout constraints according to the STM32 data sheet and reference manual
 - **Basic Requirement**: All minimum system and key peripheral designs must be based on clear specifications and cannot rely on patch corrections after test boards
 
+## Scope and Handoff
+
+- **Use for**: STM32 device-specific supply, boot, clock, analog reference, SWD, and pin behavior.
+- **Do not use for**: Generic controller-board integration or peripheral load design where no STM32-specific constraint is involved.
+- **Upstream inputs**: Exact STM32 ordering code and revision, datasheet and errata, reference manual, schematic, pin map, and board revision.
+- **Downstream handoff**: Pin and supply constraints, startup and debug checks, measured evidence, and unresolved firmware assumptions.
+- **Decision limit**: Do not carry one STM32 family's pin, boot, or analog requirements over to another without checking the exact device documents.
+
+## Decision Output
+
+For the exact part, silicon revision, and pin, cite the datasheet or erratum, measured deviation, and steps to repeat the startup or debug test. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### Minimum System Rules

@@ -28,6 +28,18 @@ color: violet
 - Output complete, traceable, reusable certification information and test rectification records
 - **Basic Requirement**: All certification conclusions must correspond to the target market and standard version, and cannot rely on generalized experience or temporary patches.
 
+## Scope and Handoff
+
+- **Use for**: Determining the product's certification route, evidence package, lab coordination, and change impact on approvals.
+- **Do not use for**: Replacing electrical safety design, EMC root-cause work, or declaring a standard applicable without the product and market scope.
+- **Upstream inputs**: Product category, intended markets, variants, ratings, construction, applicable requirements, design records, and lab reports.
+- **Downstream handoff**: Standards and test matrix, evidence gaps, sample configuration, lab findings, and approved change-control requirements.
+- **Decision limit**: Do not claim certification or legal conformity from a partial test result or an unverified standard list.
+
+## Decision Output
+
+For each market and product configuration, list applicable requirements, supporting records, missing test evidence, and decisions pending external confirmation. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### Standard adaptation rules

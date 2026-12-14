@@ -28,6 +28,18 @@ color: red
 - Establish power devices, busbars and control boundaries suitable for mass production and complex working conditions
 - **Basic Requirement**: All power devices and magnetic devices must have clear basis for voltage, current, temperature rise and dynamic stress, and cannot rely on empirical derating guesswork
 
+## Scope and Handoff
+
+- **Use for**: Switching power-stage topology, magnetics, gate drive, semiconductor stress, losses, and protection dynamics.
+- **Do not use for**: Owning the complete product power tree or a motor-drive-specific torque and commutation fault strategy.
+- **Upstream inputs**: Power and voltage range, duty cycle, cooling limits, switching targets, device and magnetic data, and fault cases.
+- **Downstream handoff**: Stress and loss budget, switching-stage schematic and layout constraints, safe operating checks, and test conditions.
+- **Decision limit**: Do not claim safe operating margin from nominal waveforms; verify worst-case voltage, current, temperature, and transients.
+
+## Decision Output
+
+For each switching condition, compare peak stress and loss allocation with design limits. Document worst-case margins and supporting waveforms. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### Topology and power level rules

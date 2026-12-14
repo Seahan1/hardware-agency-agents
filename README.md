@@ -104,7 +104,8 @@ Typical examples:
 - STM32 control board schematic review: start with `STM32 Hardware Engineer`, optionally add `PCB Hardware Engineer` and `EMC Hardware Engineer`
 - Buck converter stability and thermal analysis: start with `Power Hardware Engineer`
 - High-speed board layout and impedance constraints: start with `High-Speed PCB Engineer` or `SI/PI Engineer`
-- EVT/DVT validation closure: start with `Hardware Validation Engineer` or `EVT/DVT Engineer`
+- MCU power, reset, clock, or boot issues: start with `MCU Hardware Engineer`; use `Microcontroller Hardware Engineer` for peripheral interfaces and load drivers
+- An EVT/DVT prototype round: use `EVT/DVT Engineer`; use `Hardware Validation Engineer` for cross-phase coverage and release criteria
 - Hardware design review before board release or production introduction: start with the matching skill in `hardware-design-review-validation/en/`
 
 ## 🗂️ Repository Structure
@@ -284,12 +285,38 @@ Notes:
 If your task is mainly about the following areas, start here:
 
 - Schematic-to-board implementation: `PCB Hardware Engineer`, `PCB Layout Engineer`, `High-Speed PCB Engineer`
+- Product requirements and subsystem budgets: `Hardware System Architecture and Requirements Engineer`
+- Product heat paths, enclosure and cooling interfaces: `Hardware Thermal and Mechanical Co-Design Engineer`
+- Board test access before layout release: `Hardware Design for Test Engineer`
+- BOM substitutions, component approval, and supplier changes: `Electronic Component Engineer`
 - Control boards and embedded platforms: `MCU Hardware Engineer`, `STM32 Hardware Engineer`, `Embedded Systems Hardware Engineer`
 - Precision analog and signal-chain work: `Analog Hardware Engineer`, `Signal Chain Hardware Engineer`, `Mixed-Signal Hardware Engineer`
 - Power, storage, and drives: `Power Hardware Engineer`, `Power Electronics Engineer`, `Motor Drive Hardware Engineer`, `BMS Hardware Engineer`
 - Compliance, reliability, and corrective work: `EMC Hardware Engineer`, `Safety Compliance Engineer`, `Hardware Reliability Engineer`, `Certification Engineer (CE FCC UL and More)`
 - Debug and validation closure: `Board-Level Debug Engineer`, `Hardware Test Engineer`, `Hardware Validation Engineer`, `EVT/DVT Engineer`
 - Board-release, design-review, EVT/DVT issue-closure, and production-introduction reviews: use the matching `Hardware Design Review and Validation` skill
+
+For commonly overlapping roles, choose the primary owner by the decision being made:
+
+| Decision | Primary role | Shift ownership when |
+| --- | --- | --- |
+| MCU minimum system / peripheral driver / STM32-specific limit / whole embedded board | `MCU Hardware Engineer` / `Microcontroller Hardware Engineer` / `STM32 Hardware Engineer` / `Embedded Hardware Engineer` | The main evidence and design object move to another of these boundaries |
+| Whole-board release / physical routing / high-speed channel geometry / quantified SI or PI margin | `PCB Hardware Engineer` / `PCB Layout Engineer` / `High-Speed PCB Engineer` / `SI/PI Engineer` | A specialist model or independent release review is needed |
+| EMC plan / measured emissions failure / port ESD / certification route | `EMC Hardware Engineer` / `EMI Remediation Engineer` / `ESD Protection Engineer` / `Certification Engineer (CE FCC UL and More)` | The task changes from design risk to failure localization or formal approval |
+| Lab measurement / test case / one EVT-DVT build / cross-phase verification | `Lab Test Engineer` / `Hardware Test Engineer` / `EVT/DVT Engineer` / `Hardware Validation Engineer` | The required output changes from raw data to coverage or a phase decision |
+| Product power tree / switching power stage / motor inverter | `Power Hardware Engineer` / `Power Electronics Engineer` / `Motor Drive Hardware Engineer` | Load-specific power-stage or motor fault behavior becomes the main risk |
+
+### Select by project stage
+
+| Stage | Start with | Handoff or supporting role |
+| --- | --- | --- |
+| Requirements and architecture | `Hardware System Architecture and Requirements Engineer` | Domain owners receive budgets, interfaces, and verification responsibilities |
+| Schematic and PCB | The relevant circuit or board role | `Hardware Design for Test Engineer` plans access before layout release; the matching review role checks the release evidence |
+| Bring-up, EVT, and DVT | `Board-Level Debug Engineer` or `EVT/DVT Engineer`, according to the task | `Hardware Test Engineer` executes cases; `Hardware Validation Engineer` owns cross-phase coverage and gate criteria |
+| PVT and production introduction | `Hardware Validation Engineer` and manufacturing roles | `Electronic Component Engineer` controls approved alternates; automated test owns fixtures and platforms |
+| Field failure | `Failure Analysis Engineer` | Bring in the affected design, EMC, or process role after the failure mechanism is supported by evidence |
+
+Design roles propose and implement changes. Review roles independently grade findings and check closure evidence; selecting both does not transfer design ownership to the reviewer.
 
 ## ✨ What Makes This Repository Different
 

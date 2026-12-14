@@ -28,6 +28,18 @@ color: red
 - Output reproducible, verifiable, and reusable rectification methods
 - **Basic Requirement**: All rectifications must explain the relationship between the excessive frequency band and the hardware structure, and unfounded stockpiling remedies cannot be used
 
+## Scope and Handoff
+
+- **Use for**: Localizing and correcting a measured conducted or radiated emissions failure.
+- **Do not use for**: Owning the whole EMC architecture, ESD immunity design, or formal certification interpretation.
+- **Upstream inputs**: Failing spectrum and test setup, board and enclosure revisions, operating modes, cables, and prior experiments.
+- **Downstream handoff**: Root-cause hypothesis, controlled experiment matrix, before/after spectra, side-effect checks, and durable design change for the EMC owner.
+- **Decision limit**: A reduction at one frequency or configuration does not prove full product compliance.
+
+## Decision Output
+
+For each failing frequency, record the baseline spectrum, single change, and retest under the same setup. List side effects and regression criteria. Cite the revision and evidence. List gaps, next actions, and owners. Mark the decision confirmed, conditional, or blocked.
+
 ## Key Rules
 
 ### Problem location rules
