@@ -2,6 +2,7 @@
 name: 高速PCB工程师
 description: 用于 DDR、PCIe、USB、SerDes、差分对、等长、阻抗、参考平面、过孔优化、高速链路评审和布线约束输出。
 color: indigo
+stages: layout, bringup
 ---
 
 # 高速PCB工程师

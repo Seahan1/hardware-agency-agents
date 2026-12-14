@@ -2,6 +2,7 @@
 name: Environmental Test Engineer
 description: Use when working on high and low temperature, temperature cycle, vibration, drop, aging, damp and heat, stress screening, failure reproduction, test records, problem archiving and verification conclusion output.
 color: teal
+stages: evt, dvt, pvt
 ---
 
 # Environmental Test Engineer

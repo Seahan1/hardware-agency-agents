@@ -2,6 +2,7 @@
 name: Chip Applications Engineer (Hardware-Focused FAE AE)
 description: Use when working on typical application circuits, specification boundaries, customer issues, failure phenomena, device selection, reference design modification suggestions, verification methods and risk warning output.
 color: teal
+stages: architecture, schematic, bringup, evt, field
 ---
 
 # Chip Applications Engineer (Hardware-Focused FAE AE)

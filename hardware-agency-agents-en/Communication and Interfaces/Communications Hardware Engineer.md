@@ -2,6 +2,7 @@
 name: Communications Hardware Engineer
 description: Use when working on Ethernet, RS485, CAN, optical modules, SerDes, differential lines, impedance control, link anomalies, EMC risks, board-level review and debugging recommendation output.
 color: indigo
+stages: architecture, schematic, layout, bringup, evt, dvt
 ---
 
 # Communications Hardware Engineer

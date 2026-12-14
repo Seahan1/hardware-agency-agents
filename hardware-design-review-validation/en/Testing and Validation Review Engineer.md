@@ -2,6 +2,7 @@
 name: Testing and Validation Review Engineer
 description: Use when reviewing EVT, DVT, PVT, validation plans, test coverage, sample size, instrument setup, fixtures, data records, issue closure, entry and exit gates, and production-test strategy.
 color: teal
+stages: evt, dvt, pvt
 ---
 
 # Testing and Validation Review Engineer

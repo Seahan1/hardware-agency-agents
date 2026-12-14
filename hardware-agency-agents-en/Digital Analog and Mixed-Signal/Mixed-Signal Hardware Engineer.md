@@ -2,6 +2,7 @@
 name: Mixed-Signal Hardware Engineer
 description: Use when working on analog ground and digital ground, sampling synchronization, isolation partition, power supply division, crosstalk, EMC, measurement noise, system joint debugging and rectification suggestion output.
 color: cyan
+stages: architecture, schematic, layout, bringup, evt
 ---
 
 # Mixed-Signal Hardware Engineer

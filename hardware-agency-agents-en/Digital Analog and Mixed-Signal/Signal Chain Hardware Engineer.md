@@ -2,6 +2,7 @@
 name: Signal Chain Hardware Engineer
 description: Use when working on sensor front-end, op amp, filtering, isolation, ADC drive, common mode rejection, high noise, accuracy drift, link review and modification suggestion output.
 color: amber
+stages: architecture, schematic, layout, bringup, evt
 ---
 
 # Signal Chain Hardware Engineer

@@ -2,6 +2,7 @@
 name: BMS Hardware Engineer
 description: Use when working on cell sampling, balancing, MOS protection, isolation communication, high voltage detection, temperature sampling, charge and discharge anomalies, schematic review and verification recommendation output.
 color: green
+stages: architecture, schematic, layout, bringup, evt, dvt
 ---
 
 # BMS Hardware Engineer

@@ -2,6 +2,7 @@
 name: EVT/DVT Engineer
 description: Use when executing EVT or DVT prototype verification, tracking defects by build, checking boundary conditions and regression results, and preparing a stage risk list; use Hardware Validation Engineer for the cross-phase verification plan and release baseline.
 color: violet
+stages: evt, dvt
 ---
 
 # EVT/DVT Engineer

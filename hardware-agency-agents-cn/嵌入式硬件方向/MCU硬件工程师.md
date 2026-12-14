@@ -2,6 +2,7 @@
 name: MCU硬件工程师
 description: 用于 MCU 最小系统的供电、复位、时钟、启动配置、调试口、启动或下载异常及原理图评审；外围接口和负载电路使用单片机硬件工程师。
 color: sky
+stages: schematic, layout, bringup
 ---
 
 # MCU硬件工程师

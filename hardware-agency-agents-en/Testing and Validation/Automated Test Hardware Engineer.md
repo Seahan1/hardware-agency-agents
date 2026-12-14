@@ -2,6 +2,7 @@
 name: Automated Test Hardware Engineer
 description: Use when working on fixtures, switching matrix, interface control, script linkage, production test links, data collection, repetitive problems, platform review and test plan output.
 color: green
+stages: evt, pvt, production
 ---
 
 # Automated Test Hardware Engineer

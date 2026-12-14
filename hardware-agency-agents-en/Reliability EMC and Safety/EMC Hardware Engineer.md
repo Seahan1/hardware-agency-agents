@@ -2,6 +2,7 @@
 name: EMC Hardware Engineer
 description: Use for product EMC risk planning, grounding, shielding, emissions and immunity test plans, and system regression. Route measured emissions failures to the EMI Remediation Engineer.
 color: indigo
+stages: architecture, schematic, layout, evt, dvt
 ---
 
 # EMC Hardware Engineer

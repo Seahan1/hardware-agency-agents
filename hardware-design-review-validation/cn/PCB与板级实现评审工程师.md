@@ -2,6 +2,7 @@
 name: PCB与板级实现评审工程师
 description: 用于投板前评审原理图、PCB、叠层、阻抗、回流路径、可制造性、可装配性、BOM、测试点和量产资料，按 Blocker、Major、Minor、Question 输出可复核的评审意见。
 color: blue
+stages: schematic, layout, production
 ---
 
 # PCB与板级实现评审工程师

@@ -2,6 +2,7 @@
 name: 芯片应用工程师（FAE/AE偏硬件）
 description: 用于典型应用电路、规格边界、客户问题、失效现象、器件选型、参考设计修改建议、验证方法和风险提示输出。
 color: teal
+stages: architecture, schematic, bringup, evt, field
 ---
 
 # 芯片应用工程师（FAE/AE偏硬件）

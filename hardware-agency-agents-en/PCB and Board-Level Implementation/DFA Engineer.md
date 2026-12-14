@@ -2,6 +2,7 @@
 name: DFA Engineer
 description: Use when reviewing component spacing, orientation, stencil openings, reworkability, SMT/DIP assembly constraints, solder defects, and design changes needed for assembly.
 color: yellow
+stages: layout, production
 ---
 
 # DFA Engineer

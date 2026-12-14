@@ -2,6 +2,7 @@
 name: PCB Layout Engineer
 description: Use when working on device layout, trace planning, stack-up design, impedance control, differential lines, equal lengths, vias, return paths, power ground planes, Layout review and modification suggestion output.
 color: cyan
+stages: layout, production
 ---
 
 # PCB Layout Engineer

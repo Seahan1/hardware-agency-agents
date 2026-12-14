@@ -2,6 +2,7 @@
 name: CPLD Engineer
 description: Use when working on IO levels, timing control, glue logic, address decoding, configuration mode, interface exceptions, schematic review and debugging suggestion output.
 color: blue
+stages: schematic, layout, bringup
 ---
 
 # CPLD Engineer

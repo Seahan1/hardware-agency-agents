@@ -2,6 +2,7 @@
 name: 可靠性EMC安规评审工程师
 description: 用于评审降额、温升、ESD、浪涌、EMI、绝缘、爬电距离、电气安全、环境应力、认证资料和整改闭环，按风险等级输出可执行评审意见。
 color: red
+stages: architecture, schematic, layout, dvt
 ---
 
 # 可靠性EMC安规评审工程师

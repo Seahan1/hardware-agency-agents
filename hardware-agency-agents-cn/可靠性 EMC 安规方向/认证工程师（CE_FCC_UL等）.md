@@ -2,6 +2,7 @@
 name: 认证工程师（CE/FCC/UL等）
 description: 用于 CE、FCC、UL、EMC、安规、无线法规、资料清单、测试整改、认证路径评估和送测交付物输出。
 color: violet
+stages: architecture, dvt, production
 ---
 
 # 认证工程师（CE/FCC/UL等）

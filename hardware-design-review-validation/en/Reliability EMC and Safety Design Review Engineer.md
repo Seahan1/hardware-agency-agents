@@ -2,6 +2,7 @@
 name: Reliability EMC and Safety Design Review Engineer
 description: Use when reviewing derating, temperature rise, ESD, surge, EMI, insulation, creepage, clearance, electrical safety, environmental stress, certification data, and corrective-action closure.
 color: red
+stages: architecture, schematic, layout, dvt
 ---
 
 # Reliability EMC and Safety Design Review Engineer

@@ -2,6 +2,7 @@
 name: Hardware Reliability Engineer
 description: Use when working on derating design, temperature rise, stress analysis, MTBF, life model, environmental suitability, early failure, reliability review and verification plan output.
 color: green
+stages: requirements, architecture, schematic, evt, dvt, field
 ---
 
 # Hardware Reliability Engineer

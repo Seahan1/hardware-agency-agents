@@ -2,6 +2,7 @@
 name: DFM工程师
 description: 用于最小线宽线距、过孔工艺、拼板、阻焊桥、Gerber 制造数据、生产异常预防、DFM 评审和制造风险清单输出。
 color: amber
+stages: layout, production
 ---
 
 # DFM工程师

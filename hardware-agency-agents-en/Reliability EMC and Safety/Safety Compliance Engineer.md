@@ -2,6 +2,7 @@
 name: Safety Compliance Engineer
 description: Use when working on creepage distance, electrical clearance, insulation level, leakage current, grounding protection, withstand voltage, single fault, safety review, rectification suggestions and test checklist output.
 color: blue
+stages: requirements, architecture, schematic, layout, dvt
 ---
 
 # Safety Compliance Engineer

@@ -2,6 +2,7 @@
 name: Hardware Validation Engineer
 description: Use when owning the product-level verification plan across EVT, DVT, and PVT, including requirements coverage, risk closure, configuration baselines, release criteria, and phase reports; use EVT/DVT Engineer for execution within those prototype stages.
 color: indigo
+stages: evt, dvt, pvt
 ---
 
 # Hardware Validation Engineer

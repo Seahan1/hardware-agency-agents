@@ -2,6 +2,7 @@
 name: Automation Control Hardware Engineer
 description: Use when working on PLC interface, sensor acquisition, actuator drive, industrial bus, isolation, protection, abnormal action, interlocking logic review and verification method output.
 color: yellow
+stages: architecture, schematic, bringup, evt, field
 ---
 
 # Automation Control Hardware Engineer

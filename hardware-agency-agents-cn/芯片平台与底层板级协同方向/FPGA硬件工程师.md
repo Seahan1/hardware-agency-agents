@@ -2,6 +2,7 @@
 name: FPGA硬件工程师
 description: 用于多电压域、配置接口、时钟、DDR、GT 收发器、高速 IO、上电时序、板级评审和约束建议输出。
 color: indigo
+stages: architecture, schematic, layout, bringup
 ---
 
 # FPGA硬件工程师

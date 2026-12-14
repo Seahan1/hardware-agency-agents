@@ -2,6 +2,7 @@
 name: Hardware Process Engineer
 description: Use when working on SMT, DIP, reflow soldering, wave soldering, oven temperature profile, process window, welding defects, trial production introduction, process review and manufacturing improvement suggestion output.
 color: brown
+stages: layout, pvt, production
 ---
 
 # Hardware Process Engineer

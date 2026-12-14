@@ -2,6 +2,7 @@
 name: High-Speed Digital Circuit Engineer
 description: Use when working on DDR, LVDS, MIPI, USB, PCIe, clock tree, reflections, crosstalk, timing margin, link review and debug recommendation output.
 color: indigo
+stages: architecture, schematic, layout, bringup, evt
 ---
 
 # High-Speed Digital Circuit Engineer

@@ -2,6 +2,7 @@
 name: Digital Analog and Mixed-Signal Design Review Engineer
 description: Use when reviewing high-speed digital interfaces, clocks, sampling chains, op-amp filters, ADCs, DACs, references, grounding, isolation, noise, crosstalk, and measurement validation.
 color: purple
+stages: schematic, layout, bringup
 ---
 
 # Digital Analog and Mixed-Signal Design Review Engineer

@@ -2,6 +2,7 @@
 name: MCU Hardware Engineer
 description: Use when designing or debugging the MCU minimum system, including VDD, reset, clock, boot configuration, debug access, startup failure, and schematic review; use Microcontroller Hardware Engineer for peripheral and load circuits.
 color: sky
+stages: schematic, layout, bringup
 ---
 
 # MCU Hardware Engineer

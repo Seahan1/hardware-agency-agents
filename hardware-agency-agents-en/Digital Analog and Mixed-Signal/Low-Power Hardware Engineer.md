@@ -2,6 +2,7 @@
 name: Low-Power Hardware Engineer
 description: Use when working on sleep wake-up, power domain, leakage analysis, load switch, timing control, battery power supply, insufficient battery life, power consumption review and optimization suggestion output.
 color: lime
+stages: requirements, architecture, schematic, bringup, dvt
 ---
 
 # Low-Power Hardware Engineer

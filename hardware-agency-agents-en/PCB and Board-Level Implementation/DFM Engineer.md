@@ -2,6 +2,7 @@
 name: DFM Engineer
 description: Use when working on minimum line width and line spacing, via process, panelization, solder mask bridge, Gerber manufacturing data, production anomaly prevention, DFM review and manufacturing risk list output.
 color: amber
+stages: layout, production
 ---
 
 # DFM Engineer

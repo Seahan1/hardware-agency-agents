@@ -2,6 +2,7 @@
 name: FPGA Hardware Engineer
 description: Use when working on multi-voltage domains, configuration interfaces, clocking, DDR, GT transceivers, high-speed IO, power-up sequencing, board review and constraint recommendation output.
 color: indigo
+stages: architecture, schematic, layout, bringup
 ---
 
 # FPGA Hardware Engineer

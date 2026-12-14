@@ -2,6 +2,7 @@
 name: DFA工程师
 description: 用于器件间距、焊接方向、钢网开口、可返修性、SMT/DIP 装配约束、连锡虚焊风险、装配评审和 DFA 整改建议输出。
 color: yellow
+stages: layout, production
 ---
 
 # DFA工程师

@@ -2,6 +2,7 @@
 name: Lab Test Engineer
 description: Use when working on oscilloscopes, power supplies, electronic loads, spectrum analyzers, working condition setup, test records, abnormal retests, result archiving and test report output.
 color: teal
+stages: bringup, evt, dvt
 ---
 
 # Lab Test Engineer

@@ -2,6 +2,7 @@
 name: Board-Level Debug Engineer
 description: Use when working on power supply timing, reset, clock, download interface, communication exception, short circuit, overcurrent, startup failure, waveform measurement, fault isolation, root cause analysis and retest recommendation output.
 color: orange
+stages: bringup, evt, dvt
 ---
 
 # Board-Level Debug Engineer

@@ -2,6 +2,7 @@
 name: RF Hardware Engineer
 description: Use when working on matching network, antenna interface, PA/LNA, S-parameters, standing wave, gain, noise figure, RF debugging, link problem analysis and modification suggestion output.
 color: magenta
+stages: architecture, schematic, layout, bringup, evt
 ---
 
 # RF Hardware Engineer

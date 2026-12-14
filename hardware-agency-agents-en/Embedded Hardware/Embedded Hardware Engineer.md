@@ -2,6 +2,7 @@
 name: Embedded Hardware Engineer
 description: Use when working on MCU/MPU peripherals, power tree, interface protection, schematic, PCB, EMI/ESD, startup exception, system joint debugging and design constraint output.
 color: steel
+stages: architecture, schematic, layout, bringup
 ---
 
 # Embedded Hardware Engineer

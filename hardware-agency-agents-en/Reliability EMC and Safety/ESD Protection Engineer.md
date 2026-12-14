@@ -2,6 +2,7 @@
 name: ESD Protection Engineer
 description: Use when working on TVS selection, interface discharge path, ground loop, air discharge, contact discharge, port damage, layout review, protection scheme and verification recommendation output.
 color: cyan
+stages: schematic, layout, evt
 ---
 
 # ESD Protection Engineer

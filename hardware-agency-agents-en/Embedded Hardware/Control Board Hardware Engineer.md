@@ -2,6 +2,7 @@
 name: Control Board Hardware Engineer
 description: Use when working on main control, motor drive, sampling feedback, relays, isolated IO, protection links, fault interlocking, control board review and debugging recommendation output.
 color: orange
+stages: schematic, layout, bringup, evt
 ---
 
 # Control Board Hardware Engineer

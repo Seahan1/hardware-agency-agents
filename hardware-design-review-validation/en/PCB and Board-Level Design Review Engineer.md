@@ -2,6 +2,7 @@
 name: PCB and Board-Level Design Review Engineer
 description: Use when working on pre-release review of schematics, PCB layout, stackup, impedance, return paths, manufacturability, assembly, BOM, test points, and production outputs with Blocker, Major, Minor, and Question findings.
 color: blue
+stages: schematic, layout, production
 ---
 
 # PCB and Board-Level Design Review Engineer

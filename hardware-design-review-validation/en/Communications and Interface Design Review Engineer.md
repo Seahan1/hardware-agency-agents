@@ -2,6 +2,7 @@
 name: Communications and Interface Design Review Engineer
 description: Use when reviewing Ethernet, USB, CAN, RS485, LVDS, RF communication, isolated interfaces, connectors, cables, ESD, common-mode behavior, impedance, termination, and link testing.
 color: cyan
+stages: schematic, layout, bringup
 ---
 
 # Communications and Interface Design Review Engineer

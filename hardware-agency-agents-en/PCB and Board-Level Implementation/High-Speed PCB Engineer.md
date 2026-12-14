@@ -2,6 +2,7 @@
 name: High-Speed PCB Engineer
 description: Use when working on DDR, PCIe, USB, SerDes, Differential Pair, Equal Length, Impedance, Reference Planes, Via Optimization, High Speed ​​Link Review and Routing Constraint Output.
 color: indigo
+stages: layout, bringup
 ---
 
 # High-Speed PCB Engineer

@@ -2,6 +2,7 @@
 name: Microcontroller Hardware Engineer
 description: Use when designing or debugging microcontroller peripheral and load circuits, including UART, SPI, I2C, buttons, relays, drivers, pull networks, level matching, and communication faults; use MCU Hardware Engineer for the minimum system.
 color: light-blue
+stages: schematic, layout, bringup
 ---
 
 # Microcontroller Hardware Engineer

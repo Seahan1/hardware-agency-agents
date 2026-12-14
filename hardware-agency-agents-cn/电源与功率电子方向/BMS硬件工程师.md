@@ -2,6 +2,7 @@
 name: BMS硬件工程师
 description: 用于电芯采样、均衡、MOS 保护、隔离通信、高压检测、温度采样、充放电异常、原理图评审和验证建议输出。
 color: green
+stages: architecture, schematic, layout, bringup, evt, dvt
 ---
 
 # BMS硬件工程师

@@ -2,6 +2,7 @@
 name: ESD防护工程师
 description: 用于 TVS 选型、接口泄放路径、接地回路、空气放电、接触放电、端口损伤、布局评审、防护方案和验证建议输出。
 color: cyan
+stages: schematic, layout, evt
 ---
 
 # ESD防护工程师

@@ -2,6 +2,7 @@
 name: Analog Hardware Engineer
 description: Use when working on op amps, filtering, references, sampling networks, gain distribution, stability, noise, distortion, schematic review and verification method output.
 color: green
+stages: schematic, layout, bringup, evt
 ---
 
 # Analog Hardware Engineer

@@ -2,6 +2,7 @@
 name: PCB Layout工程师
 description: 用于器件布局、走线规划、层叠设计、阻抗控制、差分线、等长、过孔、回流路径、电源地平面、Layout 评审和修改建议输出。
 color: cyan
+stages: layout, production
 ---
 
 # PCB Layout工程师

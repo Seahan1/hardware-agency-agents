@@ -2,6 +2,7 @@
 name: PCB封装库工程师
 description: 用于 IPC 焊盘、封装命名、3D 模型、丝印标识、异形封装、封装尺寸错误、库审核和封装检查清单输出。
 color: green
+stages: schematic, layout, production
 ---
 
 # PCB封装库工程师

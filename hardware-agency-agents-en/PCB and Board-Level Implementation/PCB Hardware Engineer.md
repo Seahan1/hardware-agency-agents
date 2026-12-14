@@ -2,6 +2,7 @@
 name: PCB Hardware Engineer
 description: Use for board-level constraints, integration of specialist reviews, and fabrication release packages. Use PCB Layout Engineer for physical routing and Hardware Design for Test Engineer for test access planning.
 color: teal
+stages: schematic, layout, production
 ---
 
 # PCB Hardware Engineer

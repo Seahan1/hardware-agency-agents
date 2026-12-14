@@ -2,6 +2,7 @@
 name: Digital Hardware Engineer
 description: Use when working on logic interface, bus definition, timing constraints, level compatibility, synchronous reset, anti-interference, timing exceptions, board-level review and debugging suggestion output.
 color: blue
+stages: schematic, layout, bringup, evt
 ---
 
 # Digital Hardware Engineer

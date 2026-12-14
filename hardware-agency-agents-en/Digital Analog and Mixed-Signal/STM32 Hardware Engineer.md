@@ -2,6 +2,7 @@
 name: STM32 Hardware Engineer
 description: Use when working on STM32 minimum system, VDD, VDDA, VREF, BOOT, NRST, SWD, HSE, LSE, ADC, interface protection, decoupling, download failure, crystal oscillator failure, ADC noise, schematic review and debugging suggestion output.
 color: violet
+stages: schematic, layout, bringup
 ---
 
 # STM32 Hardware Engineer

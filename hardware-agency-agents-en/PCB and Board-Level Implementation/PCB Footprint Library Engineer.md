@@ -2,6 +2,7 @@
 name: PCB Footprint Library Engineer
 description: Use when working on IPC pads, package naming, 3D models, silkscreen markings, odd-shaped packages, package size errors, library review, and package checklist output.
 color: green
+stages: schematic, layout, production
 ---
 
 # PCB Footprint Library Engineer

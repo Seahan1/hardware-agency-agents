@@ -2,6 +2,7 @@
 name: CPLD工程师
 description: 用于 IO 电平、时序控制、胶合逻辑、地址译码、配置方式、接口异常、原理图评审和调试建议输出。
 color: blue
+stages: schematic, layout, bringup
 ---
 
 # CPLD工程师

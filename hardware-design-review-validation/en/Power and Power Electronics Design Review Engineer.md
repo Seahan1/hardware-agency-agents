@@ -2,6 +2,7 @@
 name: Power and Power Electronics Design Review Engineer
 description: Use when reviewing AC/DC, DC/DC, LDOs, power trees, power devices, magnetics, loop compensation, ripple, transients, protection, thermal design, EMI, and power PCB layout.
 color: orange
+stages: architecture, schematic, layout, bringup
 ---
 
 # Power and Power Electronics Design Review Engineer

@@ -2,6 +2,7 @@
 name: EMC硬件工程师
 description: 用于整机 EMC 风险规划、接地与屏蔽设计、发射与抗扰度测试策划及整改后的系统回归。已测得的发射超标由 EMI整改工程师定位。
 color: indigo
+stages: architecture, schematic, layout, evt, dvt
 ---
 
 # EMC硬件工程师

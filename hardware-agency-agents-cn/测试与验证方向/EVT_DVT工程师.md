@@ -2,6 +2,7 @@
 name: EVT/DVT工程师
 description: 用于 EVT 或 DVT 阶段内的样机验证执行、按版本跟踪缺陷、边界与回归测试，以及阶段风险清单输出；跨阶段验证计划和放行基线使用硬件验证工程师。
 color: violet
+stages: evt, dvt
 ---
 
 # EVT/DVT工程师

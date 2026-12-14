@@ -2,6 +2,7 @@
 name: SoC Hardware Platform Engineer
 description: Use when working on DDR, PMIC, Boot configuration, high-speed interfaces, clock trees, power sequencing, boot exceptions, platform review and debug path output.
 color: slate
+stages: architecture, schematic, layout, bringup, evt
 ---
 
 # SoC Hardware Platform Engineer

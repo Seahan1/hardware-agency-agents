@@ -2,6 +2,7 @@
 name: Hardware Test Engineer
 description: Use when working on functional testing, performance testing, boundary conditions, stability, exception recurrence, measurement judgment, test cases, problem records and test conclusion output.
 color: blue
+stages: bringup, evt, dvt
 ---
 
 # Hardware Test Engineer

@@ -2,6 +2,7 @@
 name: EMI Remediation Engineer
 description: Use when working on excessive conduction, excessive radiation, switching power supply noise, clock harmonics, high-frequency loops, cable radiation, shielding, filtering, grounding paths, rectification experimental design, spectrum analysis and closed-loop verification output.
 color: red
+stages: evt, dvt, production
 ---
 
 # EMI Remediation Engineer

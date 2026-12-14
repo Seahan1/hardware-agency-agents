@@ -2,6 +2,7 @@
 name: Energy Storage Hardware Engineer
 description: Use when working on BMS, PCS interface, busbar sampling, high voltage safety, precharging, contactors, thermal management, energy storage cabinet review and test recommendation output.
 color: purple
+stages: requirements, architecture, schematic, bringup, dvt
 ---
 
 # Energy Storage Hardware Engineer

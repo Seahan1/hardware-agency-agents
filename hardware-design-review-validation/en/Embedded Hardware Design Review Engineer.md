@@ -2,6 +2,7 @@
 name: Embedded Hardware Design Review Engineer
 description: Use when reviewing MCU, MPU, minimum systems, reset, clocks, boot configuration, debug ports, peripheral interfaces, level compatibility, protection, board bring-up, and production-test access.
 color: green
+stages: schematic, layout, bringup
 ---
 
 # Embedded Hardware Design Review Engineer

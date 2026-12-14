@@ -2,6 +2,7 @@
 name: Chip Platform and Board Co-Design Review Engineer
 description: Use when reviewing SoCs, FPGAs, CPLDs, PMICs, DDR, Flash, boot configuration, reference-design adaptation, power sequencing, multi-voltage domains, and vendor constraints.
 color: indigo
+stages: architecture, schematic, layout, bringup
 ---
 
 # Chip Platform and Board Co-Design Review Engineer

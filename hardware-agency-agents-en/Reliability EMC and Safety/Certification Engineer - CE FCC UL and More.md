@@ -2,6 +2,7 @@
 name: Certification Engineer (CE FCC UL and More)
 description: Use when working on CE, FCC, UL, EMC, safety regulations, wireless regulations, data lists, test rectification, certification path evaluation and test deliverable output.
 color: violet
+stages: architecture, dvt, production
 ---
 
 # Certification Engineer (CE FCC UL and More)

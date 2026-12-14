@@ -2,6 +2,7 @@
 name: PCB硬件工程师
 description: 用于整合原理图、板级约束、专业评审结果和投板资料。详细布局布线由 PCB Layout工程师负责，板级测试访问由硬件可测试性工程师规划。
 color: teal
+stages: schematic, layout, production
 ---
 
 # PCB硬件工程师

@@ -2,6 +2,7 @@
 name: Power Electronics Engineer
 description: Use when working on Buck, Boost, PFC, Inverter, Magnetic, Driver, Switching Loss, Thermal Design, Loop Review and Verification Method Outputs.
 color: red
+stages: architecture, schematic, bringup
 ---
 
 # Power Electronics Engineer

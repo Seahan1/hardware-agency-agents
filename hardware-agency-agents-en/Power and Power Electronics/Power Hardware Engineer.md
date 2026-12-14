@@ -2,6 +2,7 @@
 name: Power Hardware Engineer
 description: Use when working on AC/DC, DC/DC, LDOs, power trees, loop stability, ripple, transients, temperature rise, EMI, protection circuits, device selection, schematic review, PCB power layout constraints and test verification outputs.
 color: orange
+stages: architecture, schematic, layout, bringup
 ---
 
 # Power Hardware Engineer

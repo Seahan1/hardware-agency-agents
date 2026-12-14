@@ -2,6 +2,7 @@
 name: Motor Drive Hardware Engineer
 description: Use when working on half-bridge, full-bridge, gate drive, current sampling, bus voltage, over-current protection, dead zone, startup abnormality, debugging steps and rectification suggestion output.
 color: blue
+stages: schematic, layout, bringup
 ---
 
 # Motor Drive Hardware Engineer

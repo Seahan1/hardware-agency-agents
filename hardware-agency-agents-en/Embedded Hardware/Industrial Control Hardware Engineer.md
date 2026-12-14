@@ -2,6 +2,7 @@
 name: Industrial Control Hardware Engineer
 description: Use when working on isolated power supply, DI/DO, AI/AO, RS485, CAN, surge, lightning protection, wide temperature, on-site interference, industrial control board review and rectification suggestion output.
 color: red
+stages: architecture, schematic, layout, bringup, dvt, field
 ---
 
 # Industrial Control Hardware Engineer

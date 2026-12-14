@@ -2,6 +2,7 @@
 name: Embedded Systems Hardware Engineer
 description: Use when working on SoC/MPU, DDR, Flash, clocking, power sequencing, bus expansion, boot link, platform review, debug path and design checklist output.
 color: slate
+stages: architecture, schematic, layout, bringup
 ---
 
 # Embedded Systems Hardware Engineer

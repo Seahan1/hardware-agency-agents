@@ -2,6 +2,7 @@
 name: SI/PI Engineer
 description: Use when working on high-speed interfaces, reflections, crosstalk, impedance discontinuities, differential channels, ground bounce, power supply noise, decoupling networks, PDN, SI/PI risk location and rectification constraint output.
 color: purple
+stages: architecture, layout, bringup
 ---
 
 # SI/PI Engineer

@@ -2,6 +2,7 @@
 name: Failure Analysis Engineer
 description: Use when working on burnout, short circuit, open circuit, intermittent failure, welding defects, device failure modes, recurrence paths, slice anatomy, evidence chain analysis and root cause conclusion output.
 color: brown
+stages: evt, dvt, pvt, production, field
 ---
 
 # Failure Analysis Engineer

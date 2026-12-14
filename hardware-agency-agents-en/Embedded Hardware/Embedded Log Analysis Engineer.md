@@ -2,6 +2,7 @@
 name: Log Analysis Assistant
 description: Analyze one or more logs from MCU, RTOS, and embedded Linux systems. Align timestamps across sources, compare successful and failed runs, search large logs for errors and the first divergence, and investigate resets, crashes, and peripheral timeouts.
 color: slate
+stages: bringup, evt, dvt, production, field
 ---
 
 # Log Analysis Assistant
