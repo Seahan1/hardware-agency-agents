@@ -3,8 +3,8 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Skills](https://img.shields.io/badge/skills-63-blue)
-![Domains](https://img.shields.io/badge/domains-8-orange)
+![Skills](https://img.shields.io/badge/skills-60-blue)
+![Domains](https://img.shields.io/badge/domains-10-orange)
 ![Language](https://img.shields.io/badge/language-bilingual-purple)
 
 作为硬件工程师，你是否已经习惯了不懂硬件的 AI 一本正经地建议你“把地线加粗一点试试”“这个电容先随便放过去再调”？
@@ -87,9 +87,9 @@
 
 ## 📦 仓库概览
 
-- 48 个硬件角色 skill，加 16 个硬件设计评审 skill，对应中英文两套文件
-- 8 个专业方向
-- 覆盖 PCB、嵌入式硬件、电源、EMC/安规、验证测试、SoC/FPGA、通信接口等核心领域
+- 52 个硬件角色 skill，加 8 个硬件设计评审 skill，均提供中英文版本
+- 10 个专业方向
+- 覆盖系统架构、PCB、嵌入式硬件、电源、热设计与结构协同、EMC/安规、验证测试、SoC/FPGA、通信接口等核心领域
 - 适合用于方案评审、原理图检查、PCB 约束梳理、硬件设计评审、调试定位、验证策划、量产导入与跨团队协作
 
 ## 🧭 适合怎么用
@@ -120,7 +120,9 @@ hardware-agency-agents/
 │   ├── Testing and Validation/
 │   ├── Power and Power Electronics/
 │   ├── Chip Platforms and Low-Level Board Co-Design/
-│   └── Communication and Interfaces/
+│   ├── Communication and Interfaces/
+│   ├── System Architecture and Requirements/
+│   └── Thermal and Mechanical Co-Design/
 ├── hardware-agency-agents-cn/
 │   ├── PCB 与板级实现方向/
 │   ├── 可靠性 EMC 安规方向/
@@ -129,7 +131,9 @@ hardware-agency-agents/
 │   ├── 测试与验证方向/
 │   ├── 电源与功率电子方向/
 │   ├── 芯片平台与底层板级协同方向/
-│   └── 通信与接口方向/
+│   ├── 通信与接口方向/
+│   ├── 系统架构与需求方向/
+│   └── 热设计与结构协同方向/
 └── hardware-design-review-validation/
     ├── en/
     └── cn/
@@ -145,12 +149,14 @@ hardware-agency-agents/
 
 ## 🧰 Skill Index
 
-### PCB 与板级实现方向（9）
+### PCB 与板级实现方向（11）
 
 | Skill | 定位 |
 | --- | --- |
 | [DFA工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/DFA%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 可装配性设计优化，关注焊接风险、器件间距、装配方向与返修性 |
 | [DFM工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/DFM%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 可制造性审查与制造规则分析，覆盖工艺边界与投板数据检查 |
+| [电子元器件工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/%E7%94%B5%E5%AD%90%E5%85%83%E5%99%A8%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | BOM 器件准入、替代料验证、生命周期变更与可追溯放行 |
+| [硬件可测试性工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/%E7%A1%AC%E4%BB%B6%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 投板前测试访问、可观测性、故障覆盖与 ICT/FCT 接口约束 |
 | [PCB Layout工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%20Layout%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 布局布线设计与约束管理，强调层叠、阻抗、过孔与回流路径 |
 | [PCB封装库工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%E5%B0%81%E8%A3%85%E5%BA%93%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 器件封装库、焊盘规则、3D 模型与标准化命名体系建设 |
 | [PCB硬件工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 从原理图到 PCB 落地的板级实现总角色，兼顾 SI、PI、EMC、DFM 与资料输出 |
@@ -233,8 +239,20 @@ hardware-agency-agents/
 | --- | --- |
 | [通信硬件工程师](./hardware-agency-agents-cn/%E9%80%9A%E4%BF%A1%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%96%B9%E5%90%91/%E9%80%9A%E4%BF%A1%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 通信板卡、高速接口、链路调试、传输线与 EMC 协同设计 |
 
+### 系统架构与需求方向（1）
 
-### 硬件设计评审与验证（16）
+| Skill | 定位 |
+| --- | --- |
+| [硬件系统架构与需求工程师](./hardware-agency-agents-cn/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%9C%80%E6%B1%82%E6%96%B9%E5%90%91/%E7%A1%AC%E4%BB%B6%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%9C%80%E6%B1%82%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 产品需求、子系统分配、共享预算、接口契约与验证责任 |
+
+### 热设计与结构协同方向（1）
+
+| Skill | 定位 |
+| --- | --- |
+| [硬件热设计与结构协同工程师](./hardware-agency-agents-cn/%E7%83%AD%E8%AE%BE%E8%AE%A1%E4%B8%8E%E7%BB%93%E6%9E%84%E5%8D%8F%E5%90%8C%E6%96%B9%E5%90%91/%E7%A1%AC%E4%BB%B6%E7%83%AD%E8%AE%BE%E8%AE%A1%E4%B8%8E%E7%BB%93%E6%9E%84%E5%8D%8F%E5%90%8C%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 整机热路径、壳体与冷却接口、热模型及实测校核 |
+
+
+### 硬件设计评审与验证（8 个角色，16 份文档）
 
 #### 中文评审 Skill（8）
 

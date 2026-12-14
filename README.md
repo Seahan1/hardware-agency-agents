@@ -3,8 +3,8 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Skills](https://img.shields.io/badge/skills-63-blue)
-![Domains](https://img.shields.io/badge/domains-8-orange)
+![Skills](https://img.shields.io/badge/skills-60-blue)
+![Domains](https://img.shields.io/badge/domains-10-orange)
 ![Language](https://img.shields.io/badge/language-bilingual-purple)
 
 Are you already used to AI giving hardware advice with great confidence while clearly not understanding hardware at all?
@@ -86,9 +86,9 @@ Suggested starting points:
 
 ## 📦 Overview
 
-- 48 hardware role skills plus 16 hardware design review skills with English and Chinese versions
-- 8 engineering domains
-- Coverage across PCB implementation, embedded hardware, power, EMC/compliance, validation, SoC/FPGA platforms, and communication interfaces
+- 52 hardware role skills plus 8 hardware design review skills, all available in English and Chinese
+- 10 engineering domains
+- Coverage across system architecture, PCB implementation, embedded hardware, power, thermal and mechanical co-design, EMC/compliance, validation, SoC/FPGA platforms, and communication interfaces
 - Suitable for schematic review, PCB constraint analysis, hardware design review, debug work, validation planning, and production-readiness discussions
 
 ## 🧭 How To Use
@@ -119,7 +119,9 @@ hardware-agency-agents/
 │   ├── Testing and Validation/
 │   ├── Power and Power Electronics/
 │   ├── Chip Platforms and Low-Level Board Co-Design/
-│   └── Communication and Interfaces/
+│   ├── Communication and Interfaces/
+│   ├── System Architecture and Requirements/
+│   └── Thermal and Mechanical Co-Design/
 ├── hardware-agency-agents-cn/
 │   ├── PCB 与板级实现方向/
 │   ├── 可靠性 EMC 安规方向/
@@ -128,7 +130,9 @@ hardware-agency-agents/
 │   ├── 测试与验证方向/
 │   ├── 电源与功率电子方向/
 │   ├── 芯片平台与底层板级协同方向/
-│   └── 通信与接口方向/
+│   ├── 通信与接口方向/
+│   ├── 系统架构与需求方向/
+│   └── 热设计与结构协同方向/
 └── hardware-design-review-validation/
     ├── en/
     └── cn/
@@ -144,12 +148,14 @@ Notes:
 
 ## 🧰 Skill Index
 
-### PCB and Board-Level Implementation (9)
+### PCB and Board-Level Implementation (11)
 
 | Skill | Focus |
 | --- | --- |
 | [DFA Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/DFA%20Engineer.md) | Design for assembly, soldering risk, component spacing, orientation, and reworkability |
 | [DFM Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/DFM%20Engineer.md) | Design for manufacturability, process limits, panelization, via process, and fabrication data review |
+| [Electronic Component Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/Electronic%20Component%20Engineer.md) | BOM component qualification, approved alternates, lifecycle changes, and traceable release decisions |
+| [Hardware Design for Test Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/Hardware%20Design%20for%20Test%20Engineer.md) | Board-side test access, observability, fault coverage, and ICT/FCT interface constraints before release |
 | [PCB Layout Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Layout%20Engineer.md) | Layout and routing quality, stackup planning, constraints, impedance, vias, and return paths |
 | [PCB Footprint Library Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Footprint%20Library%20Engineer.md) | Footprint library quality, pad rules, 3D models, and naming standards |
 | [PCB Hardware Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Hardware%20Engineer.md) | End-to-end board implementation from schematic to manufacturable PCB with SI, PI, EMC, DFM, and outputs |
@@ -232,8 +238,20 @@ Notes:
 | --- | --- |
 | [Communications Hardware Engineer](./hardware-agency-agents-en/Communication%20and%20Interfaces/Communications%20Hardware%20Engineer.md) | Communication boards, high-speed interfaces, link debug, transmission lines, and EMC-aware design |
 
+### System Architecture and Requirements (1)
 
-### Hardware Design Review and Validation (16)
+| Skill | Focus |
+| --- | --- |
+| [Hardware System Architecture and Requirements Engineer](./hardware-agency-agents-en/System%20Architecture%20and%20Requirements/Hardware%20System%20Architecture%20and%20Requirements%20Engineer.md) | Product requirements, subsystem allocation, shared budgets, interface contracts, and verification ownership |
+
+### Thermal and Mechanical Co-Design (1)
+
+| Skill | Focus |
+| --- | --- |
+| [Hardware Thermal and Mechanical Co-Design Engineer](./hardware-agency-agents-en/Thermal%20and%20Mechanical%20Co-Design/Hardware%20Thermal%20and%20Mechanical%20Co-Design%20Engineer.md) | Product heat paths, enclosure and cooling interfaces, thermal models, and correlated measurements |
+
+
+### Hardware Design Review and Validation (8 roles, 16 files)
 
 #### English Review Skills (8)
 
