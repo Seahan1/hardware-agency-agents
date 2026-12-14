@@ -27,7 +27,6 @@ This repository is inspired by the organizational clarity of strong skill librar
 - [What Makes This Repository Different](#-what-makes-this-repository-different)
 - [License](#-license)
 - [Contributing](#-contributing)
-- [GitHub Checks](#-github-checks)
 
 ## ⚡ Quick Start
 
@@ -42,7 +41,7 @@ This repository is inspired by the organizational clarity of strong skill librar
    To install a tagged release, set `HARDWARE_AGENCY_REF`:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 bash -s -- codex
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/v1.2.0/install.sh | HARDWARE_AGENCY_REF=v1.2.0 bash -s -- codex
    ```
 
    Claude Code:

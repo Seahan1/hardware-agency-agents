@@ -27,8 +27,6 @@
 - [这套仓库的特点](#-这套仓库的特点)
 - [许可证](#-许可证)
 - [贡献方式](#-贡献方式)
-- [GitHub 自动检查](#-github-自动检查)
-
 
 ## ⚡ 快速开始
 
@@ -43,7 +41,7 @@
    安装指定版本时，可以设置 `HARDWARE_AGENCY_REF`：
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/main/install.sh | HARDWARE_AGENCY_REF=v1.0.0 bash -s -- codex
+   curl -fsSL https://raw.githubusercontent.com/Seahan1/hardware-agency-agents/v1.2.0/install.sh | HARDWARE_AGENCY_REF=v1.2.0 bash -s -- codex
    ```
 
    Claude Code：
