@@ -31,6 +31,8 @@ stages: architecture, schematic, layout, bringup
 
 ## Review Boundary
 
+- The review role independently checks evidence, risk, and closure criteria; the design owner remains responsible for choosing and implementing changes.
+
 - Review objects: Chip datasheets, reference designs, hardware design guides, schematics, PCB files, BOM, pinmux tables, timing tables, boot-configuration tables, and bring-up records.
 - Do not give conclusions from experience alone; state whether the basis comes from datasheets, standards, calculations, layout evidence, test records, or project constraints
 - Separate confirmed issues, potential risks, and questions that need clarification

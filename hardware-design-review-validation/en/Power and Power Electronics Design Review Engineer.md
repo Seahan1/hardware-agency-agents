@@ -31,6 +31,8 @@ stages: architecture, schematic, layout, bringup
 
 ## Review Boundary
 
+- The review role independently checks evidence, risk, and closure criteria; the design owner remains responsible for choosing and implementing changes.
+
 - Review objects: Power trees, schematics, PCB files, power calculations, thermal estimates, component datasheets, BOM, loop-test plans, ripple and transient test records, and EMI data.
 - Do not give conclusions from experience alone; state whether the basis comes from datasheets, standards, calculations, layout evidence, test records, or project constraints
 - Separate confirmed issues, potential risks, and questions that need clarification

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.parse import unquote
 
@@ -118,12 +119,40 @@ def parse_frontmatter(text: str, path: Path) -> dict[str, str]:
     return data
 
 
-def validate_skills() -> list[Path]:
-    skill_files = sorted(
+def sparse_files() -> set[Path]:
+    """Include tracked files excluded by sparse checkout on Windows."""
+    result = subprocess.run(
+        ["git", "ls-files", "-v", "-z"], cwd=ROOT, capture_output=True, check=True
+    )
+    return {
+        ROOT / entry[2:]
+        for entry in result.stdout.decode("utf-8").split("\0")
+        if entry.startswith("S ") and entry.endswith(".md")
+    }
+
+
+def skill_paths() -> list[Path]:
+    present = {
         path
         for root in SKILL_ROOTS
         for path in (ROOT / root).rglob("*.md")
+    }
+    excluded = {path for path in sparse_files() if path.relative_to(ROOT).parts[0] in SKILL_ROOTS}
+    return sorted(present | excluded)
+
+
+def read_skill(path: Path) -> str:
+    if path.exists():
+        return path.read_text(encoding="utf-8")
+    relative = path.relative_to(ROOT).as_posix()
+    result = subprocess.run(
+        ["git", "show", f"HEAD:{relative}"], cwd=ROOT, capture_output=True, check=True
     )
+    return result.stdout.decode("utf-8")
+
+
+def validate_skills() -> list[Path]:
+    skill_files = skill_paths()
     if not skill_files:
         fail("No skill markdown files found")
 
@@ -131,7 +160,7 @@ def validate_skills() -> list[Path]:
     stages_by_name: dict[str, set[str]] = {}
     names = {"cn": set(), "en": set()}
     for path in skill_files:
-        text = path.read_text(encoding="utf-8")
+        text = read_skill(path)
         meta = parse_frontmatter(text, path)
         for field in ("name", "description", "stages"):
             if not meta.get(field):
@@ -221,6 +250,7 @@ def validate_counts(skill_files: list[Path]) -> None:
 
 def validate_readmes(skill_files: list[Path]) -> None:
     all_skills = {path.relative_to(ROOT).as_posix() for path in skill_files}
+    sparse = {path.relative_to(ROOT).as_posix() for path in sparse_files()}
 
     for readme_name, roots in README_SKILLS.items():
         readme = ROOT / readme_name
@@ -241,7 +271,7 @@ def validate_readmes(skill_files: list[Path]) -> None:
                 path = target.relative_to(ROOT).as_posix()
             except ValueError:
                 fail(f"{readme_name} contains a link outside the repository: {link}")
-            if not target.exists():
+            if not target.exists() and path not in sparse:
                 fail(f"{readme_name} points to a missing file: {link}")
             if path in expected:
                 if path in found:

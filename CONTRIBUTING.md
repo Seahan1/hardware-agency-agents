@@ -26,7 +26,7 @@ stages: schematic, layout
 
 要求如下：
 
-- `name`：必须唯一，直接使用用户最容易搜索到的岗位名称
+- `name`：必须唯一，直接使用用户最容易搜索到的岗位或专项任务名称
 - `description`：必须完整说明职责边界、技术重点和典型应用场景
 - `color`：可选但建议保留，与现有风格一致即可
 - `stages` 为必填项。只列角色适用的阶段，用英文逗号分隔，代码不得重复。中英文版本使用相同的阶段集合。
@@ -81,7 +81,9 @@ stages: schematic, layout
 
 ## README 更新要求
 
-新增、删除或重命名角色时，在 `.github/scripts/validate_skills.py` 的 `ROLE_PAIRS` 中同步修改中英文 `name` 的对应关系。普通角色和评审角色都按角色计数，每个角色的中英文版本合计为一个角色、两份文件。
+新增、删除或重命名 Skill 时，在 `.github/scripts/validate_skills.py` 中更新中英文 `name` 对应关系。工程角色和评审角色写入 `ROLE_PAIRS`，专项写入 `SPECIALIZED_PAIRS`。同一 Skill 的两个语言版本合计为一项、两份文件。
+
+新增专项按任务命名，分别放入 `hardware-specialized-skills/cn/` 和 `hardware-specialized-skills/en/`，在两份 README 的专项分区各列一次。日志分析助手保留原来的嵌入式硬件目录和安装名。
 
 如果你新增、删除或重命名了 skill，请同步更新 `README.md` 与 `README.zh-CN.md` 中的：
 

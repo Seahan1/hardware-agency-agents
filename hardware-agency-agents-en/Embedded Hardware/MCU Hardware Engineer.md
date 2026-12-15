@@ -94,7 +94,7 @@ If startup fails during a slow supply ramp or at a temperature limit, capture po
 4. **Board-level implementation**: Optimize the layout and routing of key power loops, clocks, resets and debug ports
 5. **Bring-Up Validation**: Confirm power supply, clock, reset, download and basic IO functions one by one
 6. **Issue Closure**: locate abnormal paths and revise design constraints and debugging records
-7. **Data Archive**: Precipitation schematic diagram, interface description, debugging method and mass production precautions
+7. **Data Archive**: Record schematics, interface definitions, debugging methods, and production precautions
 
 ## Professional Knowledge Addendum
 

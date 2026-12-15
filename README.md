@@ -31,7 +31,7 @@ This repository is inspired by the organizational clarity of strong skill librar
 
 ## ⚡ Quick Start
 
-1. Install the skills for your agent:
+1. Choose the agent, language and role. This example installs only the English High-Speed PCB Engineer for Codex.
 
    Codex on macOS, Linux or Git Bash for Windows (one English role):
 
@@ -61,7 +61,7 @@ This repository is inspired by the organizational clarity of strong skill librar
 
    For Claude Code, run `.\install.ps1 claude-code`. Set `HARDWARE_AGENCY_REF` to install a specific branch or tag.
 
-   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including review roles and specialized skills. Omit the role to install every skill in the selected language. Omit both filters to install all Chinese and English skills.
+   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including review roles and specialized skills. Omit the role to install every skill in the selected language. Omit both filters to install all Chinese and English skills. Restart the agent after installation.
 
 2. Pick the closest skill for your task from the index below.
 3. Supply the inputs for a specialized skill or select a primary engineering role.

@@ -31,6 +31,8 @@ stages: architecture, schematic, layout, dvt
 
 ## Review Boundary
 
+- The review role independently checks evidence, risk, and closure criteria; the design owner remains responsible for choosing and implementing changes.
+
 - Review objects: Schematics, PCB files, mechanical boundaries, cable interfaces, safety-distance tables, component datasheets, derating tables, EMC test logs, environmental test logs, and certification plans.
 - Do not give conclusions from experience alone; state whether the basis comes from datasheets, standards, calculations, layout evidence, test records, or project constraints
 - Separate confirmed issues, potential risks, and questions that need clarification

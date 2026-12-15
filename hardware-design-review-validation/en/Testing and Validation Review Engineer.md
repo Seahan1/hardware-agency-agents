@@ -31,6 +31,8 @@ stages: evt, dvt, pvt
 
 ## Review Boundary
 
+- The review role independently checks evidence, risk, and closure criteria; the design owner remains responsible for choosing and implementing changes.
+
 - Review objects: Requirement specifications, validation plans, test matrices, test procedures, instrument setups, fixture notes, raw test data, issue records, version records, and phase gate criteria.
 - Do not give conclusions from experience alone; state whether the basis comes from datasheets, standards, calculations, layout evidence, test records, or project constraints
 - Separate confirmed issues, potential risks, and questions that need clarification

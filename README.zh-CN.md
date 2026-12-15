@@ -31,7 +31,7 @@
 
 ## ⚡ 快速开始
 
-1. 为你的 Agent 安装 skills：
+1. 选择安装目标、语言和角色。例如，只为 Codex 安装中文版「高速PCB工程师」。
 
    macOS、Linux 或 Windows Git Bash：只为 Codex 安装中文版「高速PCB工程师」。
 
@@ -61,7 +61,7 @@
 
    安装到 Claude Code 时运行 `.\install.ps1 claude-code`。设置 `HARDWARE_AGENCY_REF` 可以指定分支或标签。
 
-   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配文档开头的 `name`，适用于工程角色、设计评审和专项 Skill。省略角色参数时安装所选语言的全部 Skill。省略两个筛选参数时安装全部中英文 Skill。
+   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配文档开头的 `name`，适用于工程角色、设计评审和专项 Skill。省略角色参数时安装所选语言的全部 Skill。省略两个筛选参数时安装全部中英文 Skill。安装后重启对应的 Agent。
 
 2. 先从下面索引里找到最接近你任务的 skill。
 3. 按专项 Skill 的输入要求提供资料，或选择一个主工程角色。

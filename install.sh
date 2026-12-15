@@ -67,12 +67,12 @@ while IFS= read -r -d '' file; do
   name="${name//:/-}"
   dir="$skills_dir/hardware-agency-agents__$name"
   mkdir -p "$dir"
-  cp "$temp_root/SKILL.md" "$dir/SKILL.md"
+  mv -f -- "$temp_root/SKILL.md" "$dir/SKILL.md"
   count=$((count + 1))
 done < "$temp_root/paths"
 
 if [ "$count" -eq 0 ]; then
-  echo "No matching skill (language: $lang, role: $role)." >&2
+  echo "No matching skill (language: $lang, role: $role). Use the exact name from the skill document." >&2
   exit 1
 fi
 echo "Installed $count skill(s) for $app_name. Restart $app_name to pick them up."

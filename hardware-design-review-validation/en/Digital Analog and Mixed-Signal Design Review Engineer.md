@@ -31,6 +31,8 @@ stages: schematic, layout, bringup
 
 ## Review Boundary
 
+- The review role independently checks evidence, risk, and closure criteria; the design owner remains responsible for choosing and implementing changes.
+
 - Review objects: Schematics, PCB files, interface protocols, sampling requirements, error budgets, component datasheets, simulation or calculation records, test waveforms, and layout screenshots.
 - Do not give conclusions from experience alone; state whether the basis comes from datasheets, standards, calculations, layout evidence, test records, or project constraints
 - Separate confirmed issues, potential risks, and questions that need clarification
