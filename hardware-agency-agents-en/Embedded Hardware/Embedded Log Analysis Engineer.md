@@ -1,6 +1,6 @@
 ---
 name: Log Analysis Assistant
-description: Analyze one or more logs from MCU, RTOS, and embedded Linux systems. Align timestamps across sources, compare successful and failed runs, search large logs for errors and the first divergence, and investigate resets, crashes, and peripheral timeouts.
+description: Analyze one or more logs from MCU, RTOS, and embedded Linux systems. Align timestamps across sources, compare batches of successful and failed sessions, distinguish retries from truncated captures, search large logs for errors and the first divergence, and investigate resets, crashes, and peripheral timeouts.
 color: slate
 stages: bringup, evt, dvt, production, field
 ---
@@ -26,6 +26,12 @@ stages: bringup, evt, dvt, production, field
 1. **Read the local summary first**. Count records by the log format's severity, error code, assertion ID, or stage event. For many files, start with counts by outcome group and file and line references for representative runs. Read only a few initial matches. If an error also appears in successful runs, check for a recoverable retry and compare the outcome or delay in the failed runs.
 2. **Compare events for the same operation**. Match event types by source, module, stable event ID, or a known message template. Bound the comparison by request ID or explicit phase boundaries. Use timestamps and generated IDs for correlation and keep outcome-relevant fields such as result codes and device addresses for comparison. Compare event order from the anchor and record the last shared event before the first difference, such as a changed result, an additional or unobserved event, or a known timeout being exceeded. Use multiple successful runs to see which stages also vary among successful samples.
 3. **Read only evidence needed for the finding**. Start with a few lines around the first divergence. Follow the upstream trigger or downstream result of the same request as needed. Run counting, matching, and timestamp conversion locally. Return selected counts, time differences, and small excerpts to the model rather than entire logs or all matches. If missing or reordered events affect the finding, check the relevant capture window, filtering, and dropped-record indicators. [Zephyr logging](https://docs.zephyrproject.org/latest/services/logging/index.html)
+
+### Identify differences across a batch
+
+1. Group comparable samples by build, assembly variant, configuration and test step. Count boots for boot outcomes and requests for transaction outcomes. Correlate events by boot session, device or port, request ID and attempt number. Start a new group after reset.
+2. Assign success, failure or unknown from explicit outcomes. Retain the retry count and duration. Repeated prints of one error contribute one affected sample for that event. Report hits, observable samples and incomplete samples per group.
+3. Starting at the last common event, locate the first supported difference. Split identical outcomes by their intermediate event paths. For each path give representative lines, the time window and the next observation that can distinguish causes. Mark events unobservable when capture ends early, records are lost or tracing is disabled.
 
 ### Local filtering example
 
@@ -56,6 +62,19 @@ rg -H -n -F -m 1 -M 240 -C 4 -- 'event=probe_timeout' failed.log
 - Use the available logs or scheduler data to determine whether the task is running, ready but unscheduled, or blocked. For a blocked task, trace the wait object, owner, or wakeup event. Use stack samples or scheduler traces when the execution path of a continuously running task needs localization. Check the run queue, interrupt occupancy, and priorities when investigating a ready task's scheduling delay.
 - For I²C, SPI, CAN, or storage, follow one request from submission through the on-bus transaction, peripheral status, interrupt or DMA completion, driver callback, and task wakeup. Interpret NACK, arbitration loss, error status, and timeout codes according to the actual controller or driver semantics.
 - Compare delays in the relevant stages of normal and failing transactions when timing affects the diagnosis. If the waveform shows a successful transaction, follow completion through the interrupt, DMA, or queue. If the expected bus transaction is absent, use driver state and controller registers to determine whether submission reached the controller.
+
+## Example · Do three timeouts have one cause?
+
+These eight fictional boots use one build and configuration, with one probe request per boot. Align on `probe_start` with a 100 ms timeout. The first seven runs capture the full request with identical interrupt and callback tracing enabled.
+
+| Sessions | Outcome and evidence | Next observation |
+| --- | --- | --- |
+| S1–S4 | All four succeed with `irq_done → callback → probe_done`. Two retry | Use as the successful path |
+| F1, F2 | Both time out and retry during the request. `F1.log:40–57` has no `irq_done` between start and timeout. F2 follows the same path | Capture the bus transaction and interrupt entry together to locate the last completed step |
+| F3 | `F3.log:73` records `irq_done` at +21 ms. No `callback` by the timeout at line 88, +100 ms. No retry | Compare queue insertion, removal and callback execution |
+| U1 | `U1.log:19` ends at +32 ms without an outcome | Record as unknown and capture the full request |
+
+**Finding**　Retries occur in 2/4 successful and 2/3 failed runs. A retry alone cannot separate the groups. Investigate the three timeouts along two paths. Missing interrupt records in F1 and F2 leave hardware interrupt generation unresolved. Report U1 separately from failures.
 
 ## Technical Deliverables
 

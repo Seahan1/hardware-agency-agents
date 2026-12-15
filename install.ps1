@@ -31,10 +31,13 @@ try {
     }
 
     $skillRoots = switch ($Lang) {
-        "all" { "hardware-agency-agents-cn", "hardware-agency-agents-en", "hardware-design-review-validation" }
-        "en"  { "hardware-agency-agents-en", "hardware-design-review-validation/en" }
-        default { "hardware-agency-agents-cn", "hardware-design-review-validation/cn" }
+        "all" { "hardware-agency-agents-cn", "hardware-agency-agents-en", "hardware-design-review-validation", "hardware-specialized-skills" }
+        "en"  { "hardware-agency-agents-en", "hardware-design-review-validation/en", "hardware-specialized-skills/en" }
+        default { "hardware-agency-agents-cn", "hardware-design-review-validation/cn", "hardware-specialized-skills/cn" }
     }
+    # Resolve the selected directories against the requested revision before archiving.
+    $skillRoots = git -C $repoDir ls-tree -d --name-only HEAD -- $skillRoots
+    if ($LASTEXITCODE -ne 0) { throw "Git ls-tree failed." }
     # Read archive entries directly: older releases have colons in some source paths.
     $zipPath = Join-Path $tempRoot "skills.zip"
     git -c core.autocrlf=false -C $repoDir archive --format=zip "--output=$zipPath" HEAD -- $skillRoots

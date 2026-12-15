@@ -3,7 +3,7 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Skills](https://img.shields.io/badge/skills-60-blue)
+![Skills](https://img.shields.io/badge/skills-64-blue)
 ![Domains](https://img.shields.io/badge/domains-10-orange)
 ![Language](https://img.shields.io/badge/language-bilingual-purple)
 
@@ -11,7 +11,7 @@ Are you already used to AI giving hardware advice with great confidence while cl
 
 If you are tired of suggestions like "just make the ground trace wider" or "place the capacitor anywhere first and tune it later", this repository is built for you.
 
-`hardware-agency-agents` is an open-source library of hardware engineering skills organized by real engineering roles. Each skill document focuses on a specific role boundary, technical constraints, workflows, communication style, and expected deliverables, so hardware tasks can be approached with more rigorous engineering judgment instead of generic assistant-style advice.
+`hardware-agency-agents` is an open-source library of hardware engineering skills. Choose a design or review role by responsibility, or use a specialized skill to analyze a datasheet, BOM, schematic, log or waveform and trace the result to its source.
 
 This repository is inspired by the organizational clarity of strong skill libraries, and it now maintains synchronized Chinese and English skill documents around the actual files in this repository, with a focus on board-level constraints and production-oriented design thinking.
 
@@ -22,6 +22,7 @@ This repository is inspired by the organizational clarity of strong skill librar
 - [Overview](#-overview)
 - [How To Use](#-how-to-use)
 - [Repository Structure](#-repository-structure)
+- [Specialized Skills](#-specialized-skills)
 - [Skill Index](#-skill-index)
 - [How To Choose A Skill](#-how-to-choose-a-skill)
 - [What Makes This Repository Different](#-what-makes-this-repository-different)
@@ -60,10 +61,10 @@ This repository is inspired by the organizational clarity of strong skill librar
 
    For Claude Code, run `.\install.ps1 claude-code`. Set `HARDWARE_AGENCY_REF` to install a specific branch or tag.
 
-   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including design review roles. Omit the role to install every role in the selected language. Omit both filters to install all Chinese and English roles.
+   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including review roles and specialized skills. Omit the role to install every skill in the selected language. Omit both filters to install all Chinese and English skills.
 
 2. Pick the closest skill for your task from the index below.
-3. Read that skill as the primary engineering role.
+3. Supply the inputs for a specialized skill or select a primary engineering role.
 4. Add one or two adjacent skills when the task crosses domains.
 5. Use the skill content to frame review comments, design constraints, debug hypotheses, and validation plans.
 
@@ -85,14 +86,14 @@ Suggested starting points:
 
 ## 📦 Overview
 
-- 52 hardware role skills plus 8 hardware design review skills, all available in English and Chinese
+- 51 hardware role skills, 8 hardware design review skills and 5 specialized skills, all available in English and Chinese
 - 10 engineering domains
 - Coverage across system architecture, PCB implementation, embedded hardware, power, thermal and mechanical co-design, EMC/compliance, validation, SoC/FPGA platforms, and communication interfaces
 - Suitable for schematic review, PCB constraint analysis, hardware design review, debug work, validation planning, and production-readiness discussions
 
 ## 🧭 How To Use
 
-You can treat each `.md` file in this repository as a reusable specialist role template:
+For a specific file or measurement, start with [Specialized Skills](#-specialized-skills). For ongoing design or review work, choose a role by responsibility.
 
 1. When the task boundary is clear, choose the most relevant skill as the primary role.
 2. When the problem crosses domains, choose one primary skill and add one or two closely related supporting skills.
@@ -133,6 +134,9 @@ hardware-agency-agents/
 │   ├── 通信与接口方向/
 │   ├── 系统架构与需求方向/
 │   └── 热设计与结构协同方向/
+├── hardware-specialized-skills/
+│   ├── en/
+│   └── cn/
 └── hardware-design-review-validation/
     ├── en/
     └── cn/
@@ -144,7 +148,24 @@ Notes:
 - `README.zh-CN.md` is the matching Simplified Chinese page
 - `hardware-agency-agents-en` stores the English skill set
 - `hardware-agency-agents-cn` stores the Chinese skill set
+- `hardware-specialized-skills` contains standalone task guides in `cn/` and `en/`
 - `hardware-design-review-validation` stores hardware design review skills in English and Chinese
+
+## 🔬 Specialized Skills
+
+Choose a task by the material you have and the decision you need. Each skill includes a worked example with the evidence behind the result and the limits of the conclusion.
+
+| Specialized skill | What to provide | What you get |
+| --- | --- | --- |
+| [Datasheet Extraction and Component Substitution](./hardware-specialized-skills/en/Datasheet%20Extraction%20and%20Component%20Substitution.md) | Two datasheets, operating conditions and limits | Compare guaranteed parameters, sources, margins and substitution blockers |
+| [BOM Audit](./hardware-specialized-skills/en/BOM%20Audit.md) | CSV or XLSX and assembly variant | Locate conflicting assignments, quantity errors, omissions and DNP mismatches |
+| [Schematic Review](./hardware-specialized-skills/en/Schematic%20Review.md) | Schematic, netlist and assembly table | Trace findings and closure criteria to sheets, designators, pins and nets |
+| [Log Analysis Assistant](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Log%20Analysis%20Engineer.md) | Serial or system logs from multiple boots | Align events, count retries by session and separate timeout paths from truncated captures |
+| [Oscilloscope Waveform Analysis](./hardware-specialized-skills/en/Oscilloscope%20Waveform%20Analysis.md) | Waveform CSV, channels and measurement window | Recalculate edge timing, overshoot, ripple and channel delay from samples |
+
+**Try it**　Give `BOM Audit` the assembly table and the designator list for the same revision. Ask “The total quantity for variant A matches. Why does the assembler still report missing parts? List duplicate and missing positions with source rows.”
+
+Select it with `--lang en --role 'BOM Audit'` or `-Lang en -Role 'BOM Audit'` in PowerShell. Log Analysis Assistant retains its original Embedded Hardware path and installation name.
 
 ## 🧰 Skill Index
 
@@ -177,7 +198,7 @@ Notes:
 | [Hardware Reliability Engineer](./hardware-agency-agents-en/Reliability%20EMC%20and%20Safety/Hardware%20Reliability%20Engineer.md) | Derating, lifetime, thermal stress, environmental robustness, and MTBF-related methods |
 | [Certification Engineer (CE FCC UL and More)](./hardware-agency-agents-en/Reliability%20EMC%20and%20Safety/Certification%20Engineer%20-%20CE%20FCC%20UL%20and%20More.md) | Regulatory certification documents, lab coordination, and corrective support |
 
-### Embedded Hardware (8)
+### Embedded Hardware (7)
 
 | Skill | Focus |
 | --- | --- |
@@ -185,7 +206,6 @@ Notes:
 | [Microcontroller Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Microcontroller%20Hardware%20Engineer.md) | Single-chip control hardware, buses, logic levels, pull-up/down handling, and protection |
 | [Embedded Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Hardware%20Engineer.md) | Board-level embedded hardware with MCU/MPU peripherals, interfaces, power, and joint debug |
 | [Embedded Systems Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Systems%20Hardware%20Engineer.md) | Complex embedded platforms, DDR, Flash, buses, timing, and system architecture |
-| [Log Analysis Assistant](./hardware-agency-agents-en/Embedded%20Hardware/Embedded%20Log%20Analysis%20Engineer.md) | Local filtering of large logs, timestamp alignment, and comparison of successful and failed runs |
 | [Industrial Control Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Industrial%20Control%20Hardware%20Engineer.md) | Industrial anti-interference, isolation, surge, lightning, and wide-temperature design |
 | [Control Board Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Control%20Board%20Hardware%20Engineer.md) | Controller main boards, functional boards, drive/protection design, and bring-up |
 | [Automation Control Hardware Engineer](./hardware-agency-agents-en/Embedded%20Hardware/Automation%20Control%20Hardware%20Engineer.md) | Automation control hardware, IO, relays, industrial buses, drives, and sensing |

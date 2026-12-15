@@ -11,17 +11,26 @@ SKILL_ROOTS = {
     "hardware-agency-agents-en",
     "hardware-agency-agents-cn",
     "hardware-design-review-validation",
+    "hardware-specialized-skills",
 }
 README_SKILLS = {
-    "README.md": {"hardware-agency-agents-en", "hardware-design-review-validation"},
-    "README.zh-CN.md": {"hardware-agency-agents-cn", "hardware-design-review-validation"},
+    "README.md": {"hardware-agency-agents-en", "hardware-design-review-validation", "hardware-specialized-skills/en"},
+    "README.zh-CN.md": {"hardware-agency-agents-cn", "hardware-design-review-validation", "hardware-specialized-skills/cn"},
 }
 STAGES = {
     "requirements", "architecture", "schematic", "layout", "bringup",
     "evt", "dvt", "pvt", "production", "field",
 }
 # Pair translated names independently of filenames and README order.
+SPECIALIZED_PAIRS = {
+    "Datasheet 参数提取与器件替代分析": "Datasheet Extraction and Component Substitution",
+    "BOM 智能审查": "BOM Audit",
+    "原理图专项审查": "Schematic Review",
+    "日志分析助手": "Log Analysis Assistant",
+    "示波器波形数据分析": "Oscilloscope Waveform Analysis",
+}
 ROLE_PAIRS = {
+    **SPECIALIZED_PAIRS,
     "DFA工程师": "DFA Engineer",
     "DFM工程师": "DFM Engineer",
     "电子元器件工程师": "Electronic Component Engineer",
@@ -45,7 +54,6 @@ ROLE_PAIRS = {
     "单片机硬件工程师": "Microcontroller Hardware Engineer",
     "嵌入式硬件工程师": "Embedded Hardware Engineer",
     "嵌入式系统硬件工程师": "Embedded Systems Hardware Engineer",
-    "日志分析助手": "Log Analysis Assistant",
     "工控硬件工程师": "Industrial Control Hardware Engineer",
     "控制板硬件工程师": "Control Board Hardware Engineer",
     "自动化控制硬件工程师": "Automation Control Hardware Engineer",
@@ -141,7 +149,7 @@ def validate_skills() -> list[Path]:
         seen_names[name] = path
         stages_by_name[name] = set(stages)
         parts = path.relative_to(ROOT).parts
-        language = parts[1] if parts[0] == "hardware-design-review-validation" else parts[0][-2:]
+        language = parts[0][-2:] if parts[0].startswith("hardware-agency-agents-") else parts[1]
         names[language].add(name)
 
     for language, paired in (("cn", set(ROLE_PAIRS)), ("en", set(ROLE_PAIRS.values()))):
@@ -156,8 +164,14 @@ def validate_skills() -> list[Path]:
 
 def validate_counts(skill_files: list[Path]) -> None:
     paths = [path.relative_to(ROOT).as_posix() for path in skill_files]
-    english_roles = sum(path.startswith("hardware-agency-agents-en/") for path in paths)
-    chinese_roles = sum(path.startswith("hardware-agency-agents-cn/") for path in paths)
+    # The log assistant stays under Embedded Hardware but is listed as a specialized skill.
+    specialized = len(SPECIALIZED_PAIRS)
+    english_roles = sum(
+        path.startswith(("hardware-agency-agents-en/", "hardware-specialized-skills/en/")) for path in paths
+    ) - specialized
+    chinese_roles = sum(
+        path.startswith(("hardware-agency-agents-cn/", "hardware-specialized-skills/cn/")) for path in paths
+    ) - specialized
     english_reviews = sum(path.startswith("hardware-design-review-validation/en/") for path in paths)
     chinese_reviews = sum(path.startswith("hardware-design-review-validation/cn/") for path in paths)
     if english_roles != chinese_roles or english_reviews != chinese_reviews:
@@ -170,7 +184,7 @@ def validate_counts(skill_files: list[Path]) -> None:
     chinese_domains = len({path.split("/")[1] for path in paths if path.startswith("hardware-agency-agents-cn/")})
     if domains != chinese_domains:
         fail(f"English/Chinese domain counts differ: {domains}/{chinese_domains}")
-    total_listed_skills = english_roles + english_reviews
+    total_listed_skills = english_roles + english_reviews + specialized
     for readme_name in README_SKILLS:
         text = (ROOT / readme_name).read_text(encoding="utf-8")
         for label, actual in (("skills", total_listed_skills), ("domains", domains)):
@@ -179,12 +193,12 @@ def validate_counts(skill_files: list[Path]) -> None:
                 fail(f"{readme_name} {label} badge should be {actual}")
 
         if readme_name == "README.md":
-            overview = re.search(r"- (\d+) hardware role skills plus (\d+) hardware design review skills", text)
+            overview = re.search(r"- (\d+) hardware role skills, (\d+) hardware design review skills and (\d+) specialized skills", text)
             domain_overview = re.search(r"- (\d+) engineering domains", text)
         else:
-            overview = re.search(r"- (\d+) 个硬件角色 skill，加 (\d+) 个硬件设计评审 skill", text)
+            overview = re.search(r"- (\d+) 个硬件角色 skill、(\d+) 个硬件设计评审 skill 和 (\d+) 个专项 Skill", text)
             domain_overview = re.search(r"- (\d+) 个专业方向", text)
-        if not overview or (int(overview.group(1)), int(overview.group(2))) != (english_roles, english_reviews):
+        if not overview or tuple(map(int, overview.groups())) != (english_roles, english_reviews, specialized):
             fail(f"{readme_name} overview skill counts are out of date")
         if not domain_overview or int(domain_overview.group(1)) != domains:
             fail(f"{readme_name} overview domain count should be {domains}")

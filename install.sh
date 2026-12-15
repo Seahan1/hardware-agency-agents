@@ -39,9 +39,9 @@ case "$target" in
 esac
 
 case "$lang" in
-  zh|cn) roots=(hardware-agency-agents-cn hardware-design-review-validation/cn) ;;
-  en) roots=(hardware-agency-agents-en hardware-design-review-validation/en) ;;
-  all) roots=(hardware-agency-agents-cn hardware-agency-agents-en hardware-design-review-validation) ;;
+  zh|cn) roots=(hardware-agency-agents-cn hardware-design-review-validation/cn hardware-specialized-skills/cn) ;;
+  en) roots=(hardware-agency-agents-en hardware-design-review-validation/en hardware-specialized-skills/en) ;;
+  all) roots=(hardware-agency-agents-cn hardware-agency-agents-en hardware-design-review-validation hardware-specialized-skills) ;;
   *) usage >&2; exit 2 ;;
 esac
 

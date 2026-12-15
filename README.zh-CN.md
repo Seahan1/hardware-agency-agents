@@ -3,7 +3,7 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Skills](https://img.shields.io/badge/skills-60-blue)
+![Skills](https://img.shields.io/badge/skills-64-blue)
 ![Domains](https://img.shields.io/badge/domains-10-orange)
 ![Language](https://img.shields.io/badge/language-bilingual-purple)
 
@@ -11,7 +11,7 @@
 
 如果你也厌倦了这种脱离约束、脱离物理机制、脱离量产现实的建议，那么这个仓库就是为你准备的。
 
-这是一个面向硬件研发场景的技能仓库，按工程职责拆分为可直接复用的专家型 skill 文档。每个 skill 都聚焦一个明确岗位，覆盖角色边界、关键约束、工作流程、沟通风格与交付要求，目标不是提供泛泛而谈的百科说明，而是让代理或协作者在进入具体任务时，立即切换到对应的工程判断框架。
+这个仓库提供两种硬件研发入口。按工程职责选择设计或评审角色，或把手册、BOM、原理图、日志和波形交给对应的专项 Skill，获得带出处和判断依据的分析结果。
 
 这个仓库借鉴了优秀 skill 仓库的入口组织方式，当前同时维护中英文两套 skill 文档，默认首页为英文版 README，并可随时切换到中文页，整体内容围绕本仓库实际文件组织，强调板级工程约束和量产导向。
 
@@ -22,6 +22,7 @@
 - [仓库概览](#-仓库概览)
 - [适合怎么用](#-适合怎么用)
 - [目录结构](#-目录结构)
+- [专项 Skill](#-专项-skill)
 - [Skill Index](#-skill-index)
 - [如何选择合适的 Skill](#-如何选择合适的-skill)
 - [这套仓库的特点](#-这套仓库的特点)
@@ -60,10 +61,10 @@
 
    安装到 Claude Code 时运行 `.\install.ps1 claude-code`。设置 `HARDWARE_AGENCY_REF` 可以指定分支或标签。
 
-   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配文档开头的 `name`，也适用于设计评审角色。省略角色参数会安装所选语言的全部角色；两个筛选参数都省略时，安装全部中英文角色。
+   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配文档开头的 `name`，适用于工程角色、设计评审和专项 Skill。省略角色参数时安装所选语言的全部 Skill。省略两个筛选参数时安装全部中英文 Skill。
 
 2. 先从下面索引里找到最接近你任务的 skill。
-3. 把这个 skill 当作主工程角色来使用。
+3. 按专项 Skill 的输入要求提供资料，或选择一个主工程角色。
 4. 如果问题跨领域，再补充 1 到 2 个相邻 skill 联合判断。
 5. 用 skill 内容来组织评审意见、设计约束、调试假设和验证计划。
 
@@ -85,14 +86,14 @@
 
 ## 📦 仓库概览
 
-- 52 个硬件角色 skill，加 8 个硬件设计评审 skill，均提供中英文版本
+- 51 个硬件角色 skill、8 个硬件设计评审 skill 和 5 个专项 Skill，均提供中英文版本
 - 10 个专业方向
 - 覆盖系统架构、PCB、嵌入式硬件、电源、热设计与结构协同、EMC/安规、验证测试、SoC/FPGA、通信接口等核心领域
 - 适合用于方案评审、原理图检查、PCB 约束梳理、硬件设计评审、调试定位、验证策划、量产导入与跨团队协作
 
 ## 🧭 适合怎么用
 
-你可以把这里的每个 `.md` 文件理解为一个“专业角色模板”：
+分析一份具体资料时，从[专项 Skill](#-专项-skill)开始。需要持续参与设计或评审时，按职责选角色。
 
 1. 当任务边界明确时，直接选择对应 skill 作为主角色。
 2. 当问题跨领域时，先选主 skill，再补充 1 到 2 个强相关 skill 联合分析。
@@ -133,6 +134,9 @@ hardware-agency-agents/
 │   ├── 通信与接口方向/
 │   ├── 系统架构与需求方向/
 │   └── 热设计与结构协同方向/
+├── hardware-specialized-skills/
+│   ├── en/
+│   └── cn/
 └── hardware-design-review-validation/
     ├── en/
     └── cn/
@@ -144,7 +148,24 @@ hardware-agency-agents/
 - `README.zh-CN.md` 是对应的简体中文页面
 - `hardware-agency-agents-en` 保存英文版 skill 文档
 - `hardware-agency-agents-cn` 保存中文版 skill 文档
+- `hardware-specialized-skills` 按 `cn/` 和 `en/` 存放独立专项文档
 - `hardware-design-review-validation` 集中保存中英文硬件设计评审 skill
+
+## 🔬 专项 Skill
+
+手上已有工程资料时，按要解决的问题选一项。每个专项都包含带数据的示例，展示如何从输入得到结论，以及缺少哪些证据时需要暂缓判断。
+
+| 专项 Skill | 提供的资料 | 可以得到的结果 |
+| --- | --- | --- |
+| [Datasheet 参数提取与器件替代分析](./hardware-specialized-skills/cn/Datasheet%20%E5%8F%82%E6%95%B0%E6%8F%90%E5%8F%96%E4%B8%8E%E5%99%A8%E4%BB%B6%E6%9B%BF%E4%BB%A3%E5%88%86%E6%9E%90.md) | 两份手册、工况与限值 | 提取同工况参数，标明出处、裕量和替代障碍 |
+| [BOM 智能审查](./hardware-specialized-skills/cn/BOM%20%E6%99%BA%E8%83%BD%E5%AE%A1%E6%9F%A5.md) | CSV 或 XLSX、装配选项 | 定位位号冲突、数量差异、漏件和 DNP 错配 |
+| [原理图专项审查](./hardware-specialized-skills/cn/%E5%8E%9F%E7%90%86%E5%9B%BE%E4%B8%93%E9%A1%B9%E5%AE%A1%E6%9F%A5.md) | 原理图、网表、装配表 | 按页、位号、引脚和网络列出问题与关闭条件 |
+| [日志分析助手](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 多次启动的串口或系统日志 | 对齐时间，按会话统计重试，区分超时路径和截断记录 |
+| [示波器波形数据分析](./hardware-specialized-skills/cn/%E7%A4%BA%E6%B3%A2%E5%99%A8%E6%B3%A2%E5%BD%A2%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.md) | 波形 CSV、通道与测量窗口 | 从原始样点复算边沿时间、过冲、纹波和通道延迟 |
+
+**试用示例**　把装配表和同版位号清单交给 `BOM 智能审查`，提出“选项 A 的数量合计正确，为什么贴片厂仍报缺件？请列出重复和缺失的位号，标明来源行号。”
+
+按名称安装时可用 `--lang zh --role 'BOM 智能审查'` 或 PowerShell 的 `-Lang zh -Role 'BOM 智能审查'`。日志分析助手沿用原来的嵌入式硬件目录和安装名。
 
 ## 🧰 Skill Index
 
@@ -177,7 +198,7 @@ hardware-agency-agents/
 | [硬件可靠性工程师](./hardware-agency-agents-cn/%E5%8F%AF%E9%9D%A0%E6%80%A7%20EMC%20%E5%AE%89%E8%A7%84%E6%96%B9%E5%90%91/%E7%A1%AC%E4%BB%B6%E5%8F%AF%E9%9D%A0%E6%80%A7%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 降额、寿命、温升、应力与 MTBF 相关设计方法 |
 | [认证工程师（CE/FCC/UL等）](./hardware-agency-agents-cn/%E5%8F%AF%E9%9D%A0%E6%80%A7%20EMC%20%E5%AE%89%E8%A7%84%E6%96%B9%E5%90%91/%E8%AE%A4%E8%AF%81%E5%B7%A5%E7%A8%8B%E5%B8%88%EF%BC%88CE_FCC_UL%E7%AD%89%EF%BC%89.md) | 法规认证资料、测试配合与整改闭环 |
 
-### 嵌入式硬件方向（8）
+### 嵌入式硬件方向（7）
 
 | Skill | 定位 |
 | --- | --- |
@@ -185,7 +206,6 @@ hardware-agency-agents/
 | [单片机硬件工程师](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E5%8D%95%E7%89%87%E6%9C%BA%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 单片机控制类外围设计、总线、电平与保护 |
 | [嵌入式硬件工程师](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | MCU/MPU 板级系统开发、接口、电源与联调 |
 | [嵌入式系统硬件工程师](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 高复杂度嵌入式平台、DDR、Flash、总线与时序设计 |
-| [日志分析助手](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E5%B5%8C%E5%85%A5%E5%BC%8F%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 长日志本地筛选、时间戳对齐、成功与失败运行的差异定位 |
 | [工控硬件工程师](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E5%B7%A5%E6%8E%A7%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 工业现场抗干扰、隔离、浪涌、防雷与宽温设计 |
 | [控制板硬件工程师](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E6%8E%A7%E5%88%B6%E6%9D%BF%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 控制主板与功能板设计、驱动保护与联调 |
 | [自动化控制硬件工程师](./hardware-agency-agents-cn/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%A1%AC%E4%BB%B6%E6%96%B9%E5%90%91/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%8E%A7%E5%88%B6%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 自动化设备控制硬件、IO、继电器、工业总线与驱动采集 |
