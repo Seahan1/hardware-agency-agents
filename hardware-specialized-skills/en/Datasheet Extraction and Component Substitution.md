@@ -1,6 +1,6 @@
 ---
 name: Datasheet Extraction and Component Substitution
-description: Extract traceable parameters from datasheet PDFs, tables or screenshots. Compare exact orderable parts against a circuit’s pinout, operating conditions and margin requirements to assess a proposed substitution.
+description: Extract parameters from datasheet PDFs, tables or screenshots and compare pinouts, electrical margins and substitution constraints. Use KiCad CLI or JLCEDA Pro MCP for board connections and LCSC MCP for candidates and manufacturer datasheets.
 color: teal
 stages: architecture, schematic, layout, evt, dvt, production, field
 ---
@@ -12,6 +12,24 @@ stages: architecture, schematic, layout, evt, dvt, production, field
 - **Parameter extraction**. Return the requested fields with sources. For a family datasheet, keep separate rows for order codes, packages or temperature grades with different limits.
 - **Drop-in assessment**. Identify the board revision, reference designator, both full order codes and document revisions. List supply, load, temperature, timing and mechanical requirements. Separate binding project limits from extra margin on the original part.
 - When a condition could change the decision, deliver the facts already available and ask a focused question such as “How much current must U4 sink at high temperature, and what is the maximum low level allowed at the receiver?”
+
+## Resolve a designator to a datasheet
+
+For extraction from a supplied document, read it directly. When starting from a reference, use the matching design source to collect `revision / variant / sheet instance / reference / manufacturer / full MPN / footprint / pin-to-net mapping`. Keep original fields and distinguish manufacturer part numbers from LCSC product codes. Label tool results and supplied evidence separately.
+
+- **KiCad CLI**. Export XML from the saved root schematic. Match the `comp` fields and footprint by instance and reference, then join `node` entries by reference and pin number to identify nets. This [KiCad 10](https://docs.kicad.org/10.0/en/cli/cli.html) example uses variant A. Use the actual root file, variant and a fresh output path. Check supported options with `kicad-cli sch export netlist --help`. A default export covers only the default build.
+
+```sh
+kicad-cli sch export netlist --format kicadxml --variant "A" --output "controller-A.xml" "controller.kicad_sch"
+```
+
+- **JLCEDA Pro MCP**. Use the connected tools to identify the project session and schematic sheet. Use the session's script execution tool (`invoke`) to call the editor API `eda.sch_PrimitiveComponent.getAll()`, match `getState_Designator()` and pass the actual primitive ID to [getAllPinsByPrimitiveId](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_primitivecomponent.getallpinsbyprimitiveid.html). Join component attributes to the matching netlist. Record pin number, function and net separately. Keep the design read-only.
+
+### Check candidates with LCSC MCP
+
+1. For online lookup, use the connected [LCSC](https://www.szlcsc.com/lc_agent.html) tool schema. Query only a public product code or manufacturer and full MPN. Add necessary public specifications for alternate searches. Keep project files, designators and internal IDs local.
+2. Match manufacturer, ordering suffix and package for each result. Keep the product code, datasheet link and revision of the document actually opened. List ambiguous suffixes separately and ask which part is intended.
+3. Map each datasheet pin to its board net. Use catalog data for screening and the manufacturer's table for guaranteed values. If only a listing or link is available, identify the missing table and leave unsupported margins open.
 
 ## Build a traceable parameter table
 

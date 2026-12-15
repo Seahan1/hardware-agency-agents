@@ -1,6 +1,6 @@
 ---
 name: Datasheet 参数提取与器件替代分析
-description: 从器件手册 PDF、表格或截图提取带测试条件的参数，按实际电路约束比较原料与候选料，判断引脚兼容性、电气裕量和替代验证缺口。
+description: 从手册 PDF、表格或截图提取器件参数，比较引脚、电气裕量和替代条件。可用 KiCad CLI 或嘉立创 EDA MCP 追踪在板连接，用立创商城 MCP 查候选料及原厂手册。
 color: teal
 stages: architecture, schematic, layout, evt, dvt, production, field
 ---
@@ -12,6 +12,24 @@ stages: architecture, schematic, layout, evt, dvt, production, field
 - **提取参数**。按用户指定的料号和参数查表。交付带出处的参数表即可。只有系列名时，按型号、封装或温度等级分行，保留差异。
 - **判断能否直接替代**。锁定板卡版本、位号、两个完整订货号和手册版本。列出必须满足的电源、负载、温度、时序和机械约束。区分项目硬性要求与原器件自带的额外裕量。
 - 缺少会改变判断的工况时，先交付已经提取的事实，再追问具体条件，例如“U4 在高温下需要拉低多大电流，接收端允许的最高低电平是多少？”
+
+## 从工程位号找到对应手册
+
+用户已给出手册且只需查表时直接读原文。从位号开始时，按工程来源选一条路径，提取 `版本 / 装配选项 / 层次实例 / 位号 / 制造商 / 完整 MPN / 封装 / 引脚与网络`。保留项目字段原名，区分制造商料号和立创商品编号。报告中标明哪些资料来自本次调用，哪些由用户提供。
+
+- **KiCad CLI**。从已保存的根原理图导出 XML 网表。按实例和位号找到 `comp` 的字段与封装，再按 `node` 的位号和引脚号关联网络。以下是 [KiCad 10](https://docs.kicad.org/10.0/en/cli/cli.html) 的选项 A 示例。执行时使用实际文件、选项和新的输出路径。用 `kicad-cli sch export netlist --help` 确认该版本支持的选项。默认网表只能证明默认装配选项的连接。
+
+```sh
+kicad-cli sch export netlist --format kicadxml --variant "A" --output "controller-A.xml" "controller.kicad_sch"
+```
+
+- **嘉立创 EDA MCP**。从已连接服务列出会话，按目标工程和图页选定会话。通过工具列表中的脚本执行入口（`invoke`）调用编辑器 API  `eda.sch_PrimitiveComponent.getAll()`，按 `getState_Designator()` 定位元件，用实际图元 ID 调用 [getAllPinsByPrimitiveId](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_primitivecomponent.getallpinsbyprimitiveid.html)。读取器件属性并与同版网表关联，分别记录引脚编号、功能和网络。只读工程，勿替换元件。
+
+### 用立创商城 MCP 核实候选料
+
+1. 需要在线查料时，按[立创商城](https://www.szlcsc.com/lc_agent.html)已连接工具的参数定义，仅用公开商品编号或制造商和完整 MPN 查询。搜索替代料时再提供必要的公开规格。工程、位号与内部料号留在本地。
+2. 对每个命中核对制造商、订货后缀和封装，保留商品编号、手册链接及实际打开的文档版本。多个后缀均可能匹配时分列，向用户确认目标型号。
+3. 将手册引脚表与在板网络逐脚对照。商城参数用于筛选，保证值回到原厂手册核对。仅获得商品摘要或下载链接时，标明未读到的参数表，不计算缺少依据的裕量。
 
 ## 建立可核对的参数表
 

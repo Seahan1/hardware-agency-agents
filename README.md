@@ -23,6 +23,7 @@ This repository is inspired by the organizational clarity of strong skill librar
 - [How To Use](#-how-to-use)
 - [Repository Structure](#-repository-structure)
 - [Specialized Skills](#-specialized-skills)
+  - [Optional tool integrations](#optional-tool-integrations)
 - [Skill Index](#-skill-index)
 - [How To Choose A Skill](#-how-to-choose-a-skill)
 - [What Makes This Repository Different](#-what-makes-this-repository-different)
@@ -166,6 +167,27 @@ Choose a task by the material you have and the decision you need. Each skill inc
 **Try it**　Give `BOM Audit` the assembly table and the designator list for the same revision. Ask “The total quantity for variant A matches. Why does the assembler still report missing parts? List duplicate and missing positions with source rows.”
 
 Select it with `--lang en --role 'BOM Audit'` or `-Lang en -Role 'BOM Audit'` in PowerShell. Log Analysis Assistant retains its original Embedded Hardware path and installation name.
+
+### Optional tool integrations
+
+Datasheet, BOM and schematic reviews work directly with the files you supply. To extract design data, choose the tool for your project. Connect the catalog only for part information, pricing or availability.
+
+| Tool | Setup | Evidence available to the skill |
+| --- | --- | --- |
+| [KiCad CLI](https://docs.kicad.org/10.0/en/cli/cli.html) | Install KiCad, run `kicad-cli version` in the agent's terminal and specify the saved root `.kicad_sch` and assembly variant | BOM, pin-level netlist and ERC report. Examples use KiCad 10 |
+| [JLCEDA Pro MCP](https://prodocs.lceda.cn/cn/api/guide/cli.html) | Use the desktop client V4.1.70 or later, open the target schematic and register `lceda-pro --mcp stdio` with the agent | Components, pins, netlist, BOM and schematic DRC in the selected project. Some export and check APIs are in beta and vary by client version |
+| [LCSC MCP](https://www.szlcsc.com/lc_agent.html) | Follow the catalog's client setup instructions and keep the API key in local credential settings | Candidates, manufacturer datasheets, price breaks and stock at lookup time |
+
+For example, with `lceda-pro` on PATH, register the JLCEDA service using the [Codex CLI](https://developers.openai.com/codex/mcp/).
+
+```sh
+codex mcp add jlceda -- lceda-pro --mcp stdio
+codex mcp list
+```
+
+These three skills read the design and generate analysis files. Catalog queries use only the necessary public part information and quantities. Reports distinguish checks performed, supplied evidence and information still missing.
+
+> Use Schematic Review on U7's MODE pin in the open JLCEDA project. Trace the pull-down through the netlist, check whether it is fitted in variant B and retrieve U7's manufacturer datasheet through LCSC. Report the evidence and gaps for connectivity, assembly and sampling conditions separately.
 
 ## 🧰 Skill Index
 

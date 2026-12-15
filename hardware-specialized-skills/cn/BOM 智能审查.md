@@ -1,6 +1,6 @@
 ---
 name: BOM 智能审查
-description: 审查 CSV、XLSX 或 EDA 导出的 BOM，按装配版本展开位号，核对数量、重复用料、漏件、DNP、封装与料号差异，输出可追溯到源表行的处理清单。
+description: 审查 CSV、XLSX 或工程 BOM 中的位号、数量、DNP、封装及料号。用 KiCad CLI 或嘉立创 EDA MCP 提取装配明细，按需用立创商城 MCP 核对商品、阶梯价和库存。
 color: blue
 stages: schematic, layout, evt, dvt, pvt, production
 ---
@@ -12,6 +12,28 @@ stages: schematic, layout, evt, dvt, pvt, production
 先记录板号、修订版、装配选项、单板或拼板口径，以及文件、工作表和表头行。只给 BOM 时可做表内审查。判定漏件或多装需要同版、同选项的预期装配清单。核对批准料号需要该版本的 AVL 或 AML。
 
 读取原始表格，将列映射到 `位号、数量、物料编码、制造商、完整 MPN、规格、封装、装配状态、替代组`。保留源行号、前导零和料号后缀。区分空白、零和 DNP。数量列由公式生成时说明使用的单元格值及其来源，无法读出计算结果时列出待核对单元格。
+
+## 取出目标装配版本的 BOM
+
+已提供 CSV 或 XLSX 时保留原始行号。需要从工程取数时按来源执行以下一项，记录工程版本、装配选项、导出字段与过滤规则。工程导出表与待审采购表分别保留，不能用同一次导出同时充当预期和实际清单。
+
+**KiCad CLI**　先运行 `kicad-cli version` 和 `kicad-cli sch export bom --help`。以下 [KiCad 10](https://docs.kicad.org/10.0/en/cli/cli.html) 示例从根原理图导出选项 A。按实际工程指定路径、选项、制造商和料号字段，输出到新文件。保留 DNP 列，勿加 `--exclude-dnp`。
+
+```sh
+kicad-cli sch export bom --variant "A" --fields 'Reference,Value,Footprint,Manufacturer,MPN,${QUANTITY},${DNP}' --labels "Reference,Value,Footprint,Manufacturer,MPN,Qty,DNP" --output "controller-A.csv" "controller.kicad_sch"
+```
+
+区分“排除在 BOM 外”和“不装配”。导出表缺行不能直接判为 DNP。若当前命令不支持 `--variant`，按指定装配版本审查时需取得对应装配表，默认导出仅代表默认版本。
+
+**嘉立创 EDA MCP**　从已连接的工具中选定工程和原理图会话，通过脚本执行入口（`invoke`）按本机签名调用编辑器 API  [`eda.sch_ManufactureData.getBomFile`](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_manufacturedata.getbomfile.html)。指定 CSV 或 XLSX，按项目的 `assemblyVariantsConfig` 与列配置保留位号、料号和装配状态。读取返回文件内容，记录过滤掉的对象范围。若导出未覆盖选装状态，需从同版装配配置确认。只读工程。
+
+### 按需查询立创商城 MCP
+
+完成下方位号核对后，再按用户要求查供货。仅将已确定的实装料按制造商和完整 MPN 汇总，保留本地源行映射。按[商城工具](https://www.szlcsc.com/lc_agent.html)的实际字段发送公开商品编号或厂商料号与所需数量，勿上传原表、内部编码和工程信息。
+
+- 先核对制造商、完整型号与封装。歧义、查无匹配和已确认零库存分别报告。冲突行、DNP 和未选替代料不计入采购需求。
+- 按实际批量算需求，记录查询时间、商品编号、可用库存、适用数量档、币种和单价。区分用量与受起订量、包装倍数影响的订购量。未执行的查询和已查询但未返回报价的项目分列，均不按零成本计入。
+- 例如每板实装 3 颗、生产 100 板且无额外损耗，需求为 300 颗。若返回库存 240 颗，报告当时缺口 60 颗，保留原料号和回查行号。
 
 ## 按位号建立用料明细
 

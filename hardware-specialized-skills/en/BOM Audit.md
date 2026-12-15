@@ -1,6 +1,6 @@
 ---
 name: BOM Audit
-description: Audit CSV, XLSX or EDA bills of materials by assembly variant. Reconcile designators, quantities, duplicate assignments, omissions, DNP status, footprints and part numbers with row-level evidence.
+description: Audit CSV, XLSX or project BOMs for designator, quantity, DNP, footprint and part-number issues. Extract assembly data with KiCad CLI or JLCEDA Pro MCP and optionally check product matches, price breaks and stock with LCSC MCP.
 color: blue
 stages: schematic, layout, evt, dvt, pvt, production
 ---
@@ -12,6 +12,28 @@ stages: schematic, layout, evt, dvt, pvt, production
 Record board ID, revision, assembly variant, per-board or panel basis, file, worksheet and header row. A BOM alone supports internal checks. To identify missing or extra placements, obtain an expected population list for the same revision and variant. Use the applicable AVL or AML for approval checks.
 
 Map source columns to `designators, quantity, internal part, manufacturer, full MPN, specification, footprint, population state, alternate group`. Preserve row numbers, leading zeros and suffixes. Distinguish blank cells, zero and DNP. For calculated quantities, state which cell values were used and their source. Identify formula cells whose results are unavailable.
+
+## Obtain the target variant BOM
+
+Preserve source rows in supplied CSV or XLSX files. For a project, use the matching source below and record revision, variant, fields and filters. Keep the engineering export and purchasing list separate. A single export cannot serve as both the expected and actual lists.
+
+**KiCad CLI**　Run `kicad-cli version` and `kicad-cli sch export bom --help`. This [KiCad 10](https://docs.kicad.org/10.0/en/cli/cli.html) example uses the root schematic and variant A. Supply the actual paths, variant and project field names for manufacturer and MPN. Use a fresh output file. Keep the DNP column and omit `--exclude-dnp`.
+
+```sh
+kicad-cli sch export bom --variant "A" --fields 'Reference,Value,Footprint,Manufacturer,MPN,${QUANTITY},${DNP}' --labels "Reference,Value,Footprint,Manufacturer,MPN,Qty,DNP" --output "controller-A.csv" "controller.kicad_sch"
+```
+
+Distinguish exclusion from the BOM from a DNP designation. A missing row alone cannot establish DNP. When `--variant` is unavailable, obtain the assembly list for the requested variant. A default export covers only the default build.
+
+**JLCEDA Pro MCP**　Identify the project and schematic session using the connected tools. Use the session's script execution tool (`invoke`) with the installed signature of [`eda.sch_ManufactureData.getBomFile`](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_manufacturedata.getbomfile.html). Request CSV or XLSX with the project's `assemblyVariantsConfig` and columns for references, part numbers and population status. Read the returned file and record which objects the filters omit. Resolve absent population flags from the matching assembly configuration. Keep the design read-only.
+
+### Optional supply check with LCSC MCP
+
+Reconcile placements below before looking up supply. Aggregate confirmed fitted parts by manufacturer and full MPN, keeping a local source-row map. Use the connected [LCSC tool](https://www.szlcsc.com/lc_agent.html) schema to send only public product codes or manufacturer part identifiers and quantities. Keep source sheets, internal codes and project details local.
+
+- Match manufacturer, full order code and package. Report ambiguous matches, no match and confirmed zero stock separately. Exclude conflicts, DNP and unselected alternates from demand.
+- Calculate demand for the requested batch. Record lookup time, product code, available stock, applicable price break, currency and unit price. Separate demand from order quantity after minimum orders and pack multiples. Separate skipped lookups from missing quotes and exclude both from the priced subtotal.
+- For example, 3 fitted units on each of 100 boards with no attrition require 300 units. If the lookup returns 240 available, report a shortfall of 60 at that time and retain the original part number and source rows.
 
 ## Build a placement ledger
 

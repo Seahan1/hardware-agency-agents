@@ -1,6 +1,6 @@
 ---
 name: Schematic Review
-description: Trace power, reset, boot straps and interfaces in schematic PDFs, KiCad projects, netlists or ERC reports. Produce variant-specific findings tied to sheets, designators, pins, nets and closure evidence.
+description: Use KiCad CLI or JLCEDA Pro MCP for netlists and rule reports, and LCSC MCP for datasheets. Trace power, reset, boot and interface paths by sheet, reference and pin. Also review supplied PDFs, netlists or ERC reports directly.
 color: orange
 stages: schematic, layout, bringup, evt, dvt
 ---
@@ -17,6 +17,31 @@ Record the board revision, assembly variant, sheet or hierarchy instance, functi
 | Project or netlist | Pin membership, drivers and loads for the exported revision | Resolve links, zero-ohm resistors and option parts with assembly data |
 | ERC report | Rule, object and violation type | Check connectivity, waiver rationale and part requirements on the schematic |
 | Datasheet and design requirements | Pin defaults, levels, timing and limits | Identify nodes and the acquisition window for power-up behavior |
+
+## Collect evidence from the design source
+
+Review supplied PDFs, netlists or reports directly. For a project, use the matching tool and record the source, revision, assembly variant, tool version and scope actually checked. Keep rule IDs separate from engineering conclusions.
+
+### KiCad CLI
+
+Run from the saved root schematic. This [KiCad 10](https://docs.kicad.org/10.0/en/cli/cli.html) example uses variant B. Supply the actual root file, variant and fresh output paths. Check the flags with each subcommand's `--help`.
+
+```sh
+kicad-cli sch export netlist --variant "B" --format kicadxml --output "controller-B.xml" "controller.kicad_sch"
+kicad-cli sch erc --format json --severity-all --output "controller-erc.json" "controller.kicad_sch"
+```
+
+Extract references, pin numbers and net names from the XML nets and nodes. Read the JSON findings, distinguish errors, warnings and exclusions, and trace each to its sheet and objects. Command success alone does not establish zero violations. This ERC command checks the schematic without selecting B. Use B's netlist and population list to evaluate optional paths. When netlist export lacks `--variant`, label the default netlist and request the target variant's connectivity and assembly evidence.
+
+### JLCEDA Pro MCP
+
+1. List sessions through the connector. Match project and sheet, resolving ambiguous names before proceeding. Use read-only calls in the selected schematic session. After recent edits, confirm `eda.sch_Document.waitForAllDocsConsistent()` returns `ok` as true before reading the canvas.
+2. Use the session's script execution tool (`invoke`) to call the editor API [`eda.sch_ManufactureData.getNetlistFile`](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_manufacturedata.getnetlistfile.html) in the session. Read the file contents and trace both endpoints. Use the matching BOM for population status.
+3. Run [schematic DRC](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_drc.check_1.html) using the installed signature. Where the v4.2 detailed overload is available, call `eda.sch_Drc.check(true, false, true)`, expand the groups and record individual findings with objects and levels. If only a Boolean is returned, report that value. Warnings can fail strict mode, so a failed check alone gives no error count.
+
+### Supplement pin requirements with LCSC MCP
+
+When a decision depends on pin defaults or timing, use the connected [LCSC](https://www.szlcsc.com/lc_agent.html) tools to retrieve the manufacturer's datasheet by public product code or manufacturer and full MPN. Keep nets and references local. Check package, pin table and applicable conditions, then cite the page or table. In the U7 example below, the netlist identifies the MODE connection, the assembly list establishes whether R18 is fitted and the datasheet specifies when sampling occurs. Identify exactly which missing fact prevents a decision.
 
 ## Follow the path
 

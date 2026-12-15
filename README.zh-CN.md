@@ -23,6 +23,7 @@
 - [适合怎么用](#-适合怎么用)
 - [目录结构](#-目录结构)
 - [专项 Skill](#-专项-skill)
+  - [可选工具接入](#可选工具接入)
 - [Skill Index](#-skill-index)
 - [如何选择合适的 Skill](#-如何选择合适的-skill)
 - [这套仓库的特点](#-这套仓库的特点)
@@ -166,6 +167,27 @@ hardware-agency-agents/
 **试用示例**　把装配表和同版位号清单交给 `BOM 智能审查`，提出“选项 A 的数量合计正确，为什么贴片厂仍报缺件？请列出重复和缺失的位号，标明来源行号。”
 
 按名称安装时可用 `--lang zh --role 'BOM 智能审查'` 或 PowerShell 的 `-Lang zh -Role 'BOM 智能审查'`。日志分析助手沿用原来的嵌入式硬件目录和安装名。
+
+### 可选工具接入
+
+手册分析、BOM 审查和原理图审查可以直接使用你提供的文件。需要从工程取数时，按设计来源选择工具。只有查询器件资料、价格或库存时才需要商城服务。
+
+| 工具 | 准备工作 | 可交给 Skill 的证据 |
+| --- | --- | --- |
+| [KiCad CLI](https://docs.kicad.org/10.0/en/cli/cli.html) | 安装 KiCad，在 Agent 的终端运行 `kicad-cli version`，指定已保存的根 `.kicad_sch` 和装配选项 | BOM、引脚网表、ERC 报告。命令示例按 KiCad 10 编写 |
+| [嘉立创 EDA MCP](https://prodocs.lceda.cn/cn/api/guide/cli.html) | 使用专业版桌面客户端 V4.1.70 或以上，打开目标原理图，将 `lceda-pro --mcp stdio` 注册到 Agent | 当前工程的器件、引脚、网表、BOM 和原理图 DRC。部分导出和检查 API 处于 Beta 阶段，以本机版本为准 |
+| [立创商城 MCP](https://www.szlcsc.com/lc_agent.html) | 按商城的接入指引配置客户端，API Key 只放在本地凭据配置中 | 候选料、原厂手册、查询时的阶梯价和可用库存 |
+
+例如，在 `lceda-pro` 已加入 PATH 的电脑上，可用 [Codex CLI](https://developers.openai.com/codex/mcp/) 注册嘉立创 EDA 服务。
+
+```sh
+codex mcp add jlceda -- lceda-pro --mcp stdio
+codex mcp list
+```
+
+三个专项只读取设计和生成分析文件。向商城查询时只发送必要的公开器件信息和数量。报告会区分已执行的检查、用户提供的资料和未取得的证据。
+
+> 用原理图专项审查检查嘉立创 EDA 当前工程中 U7 的 MODE 引脚。沿网表追踪下拉电阻，核对选项 B 的实装状态，再用立创商城查询 U7 的原厂手册。分别列出连接、装配、采样条件的证据和缺口。
 
 ## 🧰 Skill Index
 
