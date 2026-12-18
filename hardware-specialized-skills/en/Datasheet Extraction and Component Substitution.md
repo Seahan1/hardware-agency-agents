@@ -1,8 +1,10 @@
 ---
-name: Datasheet Extraction and Component Substitution
-description: Extract parameters from datasheet PDFs, tables or screenshots and compare pinouts, electrical margins and substitution constraints. Use KiCad CLI or JLCEDA Pro MCP for board connections and LCSC MCP for candidates and manufacturer datasheets.
-color: teal
-stages: architecture, schematic, layout, evt, dvt, production, field
+name: hw-datasheet-substitution-en
+description: Extracts guaranteed limits from datasheets and compares substitute parts. Use for pin mapping, operating margins or drop-in decisions with PDFs, KiCad, JLCEDA or LCSC.
+metadata:
+  display-name: Datasheet Extraction and Component Substitution
+  color: teal
+  stages: architecture, schematic, layout, evt, dvt, production, field
 ---
 
 # Datasheet Extraction and Component Substitution
@@ -38,6 +40,10 @@ kicad-cli sch export netlist --format kicadxml --variant "A" --output "controlle
 3. Split rows by supply, load and temperature. Calculate margin only when the stated guarantee covers the application. Treat typical values and curve readings as estimates.
 
 ## Assess each substitution constraint
+
+Before recommending an alternate, check standard specifications and packages against project selection rules and manufacturer ordering tables. Recalculate margins with orderable standard resistor, capacitor and inductor values and tolerances. Do not recommend a non-standard part when a standard solution meets all binding requirements. A missing catalog match or stockout alone cannot establish non-standard status.
+
+For a necessary non-standard specification, package or custom part, flag **⚠️ Non-standard component** in the conclusion and candidate row. Give the designator, part number or custom specification, basis for classification, unmet requirement for standard options, sourcing and substitution risks, alternatives and user confirmation status. List unconfirmed exceptions as pending and withhold the recommendation.
 
 | Check | Method | Decision |
 | --- | --- | --- |

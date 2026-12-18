@@ -1,8 +1,10 @@
 ---
-name: Datasheet 参数提取与器件替代分析
-description: 从手册 PDF、表格或截图提取器件参数，比较引脚、电气裕量和替代条件。可用 KiCad CLI 或嘉立创 EDA MCP 追踪在板连接，用立创商城 MCP 查候选料及原厂手册。
-color: teal
-stages: architecture, schematic, layout, evt, dvt, production, field
+name: hw-datasheet-substitution-zh
+description: 从原厂手册提取保证值。用于按位号查参数、核算裕量或判断两个订货号能否直接替代，支持 KiCad、嘉立创 EDA 和立创商城。
+metadata:
+  display-name: Datasheet 参数提取与器件替代分析
+  color: teal
+  stages: architecture, schematic, layout, evt, dvt, production, field
 ---
 
 # Datasheet 参数提取与器件替代分析
@@ -38,6 +40,10 @@ kicad-cli sch export netlist --format kicadxml --variant "A" --output "controlle
 3. 同一参数在不同供电、负载或温度下分行。只有手册明确覆盖目标工况时，才用相应限值算裕量。单个典型值或曲线读数只能支持估算。
 
 ## 逐项判定替代条件
+
+推荐替代料前，按项目选型规范和原厂订货表核对标准规格与封装。阻容感按可订购的标准标称值及公差复算裕量。标准方案满足硬性要求时，禁止推荐非标件。商城无匹配或缺货不能证明器件非标。
+
+确需非标规格、非标封装或定制件时，在替代结论和候选行标注 **⚠️ 非标元器件**，列出位号、料号或定制规格、非标依据、标准方案未满足的指标、采购与替代风险、备选方案和用户确认状态。未确认时仅列为待确认例外，不推荐采用。
 
 | 检查项 | 比对方法 | 决策依据 |
 | --- | --- | --- |

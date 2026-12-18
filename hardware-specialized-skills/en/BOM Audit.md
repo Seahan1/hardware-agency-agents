@@ -1,8 +1,10 @@
 ---
-name: BOM Audit
-description: Audit CSV, XLSX or project BOMs for designator, quantity, DNP, footprint and part-number issues. Extract assembly data with KiCad CLI or JLCEDA Pro MCP and optionally check product matches, price breaks and stock with LCSC MCP.
-color: blue
-stages: schematic, layout, evt, dvt, pvt, production
+name: hw-bom-audit-en
+description: Audits designators, quantities, DNP status, non-standard parts and sourcing risks. Use for CSV, XLSX, KiCad or JLCEDA bills of materials and optional LCSC lookups.
+metadata:
+  display-name: BOM Audit
+  color: blue
+  stages: schematic, layout, evt, dvt, pvt, production
 ---
 
 # BOM Audit
@@ -36,6 +38,10 @@ Reconcile placements below before looking up supply. Aggregate confirmed fitted 
 - For example, 3 fitted units on each of 100 boards with no attrition require 300 units. If the lookup returns 240 available, report a shortfall of 60 at that time and retain the original part number and source rows.
 
 ## Build a placement ledger
+
+Check nominal values, specifications and packages against project selection rules and manufacturer ordering tables. Mark uncertain classifications as pending and identify missing evidence. Report parts missing from the internal catalog, missing approvals, stockouts, uncommon parts and single sourcing separately. None alone establishes non-standard status.
+
+For each non-standard specification, package or custom part, flag **⚠️ Non-standard component** in the summary and corresponding report row. Retain the source row, designator and part number or custom specification. Give the basis for classification, unmet requirement for standard options, sourcing and substitution risks, alternatives and user confirmation status. Recommend a standard part when it meets all binding requirements. Mark exceptions pending if justification or confirmation is missing.
 
 1. **Select the build.** Separate fitted, DNP, alternate and unresolved rows using project rules. Count only the selected part in each alternate group. Track consumables, loose parts and attrition in their own units.
 2. **Expand designators.** Parse documented lists and ranges only in the designator column. For inclusive ranges, `R01-R03` expands to `R01, R02, R03`. Retain every occurrence and source row. Flag repeats within a row before comparing its distinct positions with the fitted quantity per board. Distinguish board instances on panels.

@@ -1,8 +1,10 @@
 ---
-name: Schematic Review
-description: Use KiCad CLI or JLCEDA Pro MCP for netlists and rule reports, and LCSC MCP for datasheets. Trace power, reset, boot and interface paths by sheet, reference and pin. Also review supplied PDFs, netlists or ERC reports directly.
-color: orange
-stages: schematic, layout, bringup, evt, dvt
+name: hw-schematic-review-en
+description: Traces power, reset, boot and interface paths by net and pin. Use for targeted schematic checks from PDFs, netlists, ERC reports, KiCad or JLCEDA projects.
+metadata:
+  display-name: Schematic Review
+  color: orange
+  stages: schematic, layout, bringup, evt, dvt
 ---
 
 # Schematic Review

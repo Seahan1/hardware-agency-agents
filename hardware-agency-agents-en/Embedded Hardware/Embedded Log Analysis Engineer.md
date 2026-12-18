@@ -1,8 +1,10 @@
 ---
-name: Log Analysis Assistant
-description: Analyze one or more logs from MCU, RTOS, and embedded Linux systems. Align timestamps across sources, compare batches of successful and failed sessions, distinguish retries from truncated captures, search large logs for errors and the first divergence, and investigate resets, crashes, and peripheral timeouts.
-color: slate
-stages: bringup, evt, dvt, production, field
+name: hw-log-analysis-en
+description: Aligns MCU, RTOS and embedded Linux logs across boots and sources. Use to locate the first divergence, distinguish retries from truncation or investigate resets, crashes and timeouts.
+metadata:
+  display-name: Log Analysis Assistant
+  color: slate
+  stages: bringup, evt, dvt, production, field
 ---
 
 # Log Analysis Assistant

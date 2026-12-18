@@ -11,43 +11,39 @@
 
 ## Skill 文件要求
 
-每个 skill 当前以独立 Markdown 文件维护，建议放在最合适的方向目录下。
+每个 Skill 在所属方向目录中保留一份 Markdown 源文件。安装器读取 `name`，写入同名目录下的 `SKILL.md`。参见 [Claude Code Skills](https://code.claude.com/docs/en/skills)、[Anthropic 编写建议](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) 和 [Agent Skills 规范](https://agentskills.io/specification)。
 
 文件开头必须包含 YAML frontmatter，至少包括：
 
 ```yaml
 ---
-name: 示例工程师
-description: 示例领域与任务协同 skill。用于典型任务、典型对象、常见问题、关键约束和交付物输出。
-color: teal
-stages: schematic, layout
+name: hw-board-debug-zh
+description: 结合复位标志、电源波形与执行记录定位板级故障。用于样机上电失败、MCU 偶发复位、外设启动异常或接口失联。
+metadata:
+  display-name: 板级调试工程师
+  color: orange
+  stages: bringup, evt, dvt
 ---
 ```
 
 要求如下：
 
-- `name`：必须唯一，直接使用用户最容易搜索到的岗位或专项任务名称
-- `description`：必须完整说明职责边界、技术重点和典型应用场景
-- `color`：可选但建议保留，与现有风格一致即可
-- `stages` 为必填项。只列角色适用的阶段，用英文逗号分隔，代码不得重复。中英文版本使用相同的阶段集合。
+- `name` 全库唯一，最多 64 个字符，只用小写英文字母、数字和单连字符，连字符不能在首尾。避开保留词 `anthropic` 和 `claude`。本仓库使用 `hw-` 前缀，同一任务的中文和英文版分别以 `-zh` 和 `-en` 结尾。
+- `description` 非空，最多 1024 个字符。名称和描述都不含 XML 标签。
+- `metadata.display-name` 使用索引中的完整角色名，供两套安装器按原名筛选。`metadata.color` 可选。
+- 本仓库要求填写 `metadata.stages`。阶段代码用英文逗号分隔，不重复。中英文版本使用相同的阶段集合。
+- 安装器读取上例中的单行字段。元数据子项缩进两个空格，显示名和标识符使用无引号的普通字符串。
 
 阶段代码限定为 `requirements`、`architecture`、`schematic`、`layout`、`bringup`、`evt`、`dvt`、`pvt`、`production`、`field`。
 
 ## Description 写作规范
 
-每个 skill 的 `description` 建议统一采用 Agent 更容易触发的写法：
-
-```text
-[角色领域] skill。用于 [任务类型]、[典型对象]、[常见问题]、[关键约束] 和 [交付物]。
-```
-
-建议同时满足以下要求：
-
-- 包含明确的领域词、任务词、对象词、问题词和输出词
-- 优先写用户会搜索的对象、故障现象、评审动作和输出结果
+用第三人称说明 Skill 能做什么、什么时候使用。写出用户会提供的对象、故障现象或期望结果。相邻角色需要明确分工，例如板级调试关联引脚波形与执行记录，日志分析侧重会话对齐和首处分歧。
 
 ## 内容要求
 
+- 主文档建议少于 500 行。省去人格、记忆和口号，优先保留任务特有的参数、决策与交付物。
+- 用具体证据决定下一步，说明哪些观测能区分竞争假设、哪些缺口会阻止结论。避免在同一领域的多个角色复制整段检查清单。
 - 以“工程判断框架”写作，而不是教科书式知识罗列
 - 强调输入条件、边界、失效机制、验证要求和交付结果
 - 避免空泛表达，如“需要注意稳定性”“注意 EMI 问题”
@@ -81,9 +77,9 @@ stages: schematic, layout
 
 ## README 更新要求
 
-新增、删除或重命名 Skill 时，在 `.github/scripts/validate_skills.py` 中更新中英文 `name` 对应关系。工程角色和评审角色写入 `ROLE_PAIRS`，专项写入 `SPECIALIZED_PAIRS`。同一 Skill 的两个语言版本合计为一项、两份文件。
+新增、删除或调整显示名时，在 `.github/scripts/validate_skills.py` 中更新中英文 `metadata.display-name` 对应关系。工程角色和评审角色写入 `ROLE_PAIRS`，专项写入 `SPECIALIZED_PAIRS`。同一 Skill 的两个语言版本合计为一项、两份文件。
 
-新增专项按任务命名，分别放入 `hardware-specialized-skills/cn/` 和 `hardware-specialized-skills/en/`，在两份 README 的专项分区各列一次。日志分析助手保留原来的嵌入式硬件目录和安装名。
+新增专项按任务命名，分别放入 `hardware-specialized-skills/cn/` 和 `hardware-specialized-skills/en/`，在两份 README 的专项分区各列一次。日志分析助手保留原来的嵌入式硬件目录和显示名。
 
 如果你新增、删除或重命名了 skill，请同步更新 `README.md` 与 `README.zh-CN.md` 中的：
 

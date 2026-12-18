@@ -1,8 +1,10 @@
 ---
-name: Hardware System Architecture and Requirements Engineer
-description: Use when translating product needs into hardware requirements, subsystem boundaries, power and thermal budgets, interface control documents, verification ownership, and change impact before detailed circuit design.
-color: indigo
-stages: requirements, architecture
+name: hw-system-requirements-en
+description: Decomposes product goals into hardware requirements, budgets, interfaces and verification ownership. Use for architecture decisions or change impact.
+metadata:
+  display-name: Hardware System Architecture and Requirements Engineer
+  color: indigo
+  stages: requirements, architecture
 ---
 
 # Hardware System Architecture and Requirements Engineer

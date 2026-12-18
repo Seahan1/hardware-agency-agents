@@ -62,7 +62,11 @@ This repository is inspired by the organizational clarity of strong skill librar
 
    For Claude Code, run `.\install.ps1 claude-code`. Set `HARDWARE_AGENCY_REF` to install a specific branch or tag.
 
-   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact `name` in a skill document, including review roles and specialized skills. Omit the role to install every skill in the selected language. Omit both filters to install all Chinese and English skills. Restart the agent after installation.
+   `--lang` / `-Lang` accepts `zh`, `en` or `all`. `--role` / `-Role` matches the exact display name (such as `High-Speed PCB Engineer`) or ID (such as `hw-high-speed-pcb-en`). Omit the role to install every skill in the selected language. Omit both filters to install all Chinese and English skills.
+
+   Source Markdown stays organized by domain. Both installers use `name` as the directory name. For example, Claude Code loads the English board debug skill from `~/.claude/skills/hw-board-debug-en/SKILL.md`. After restarting, try `/hw-board-debug-en Analyze this reset during peripheral startup`. The Chinese ID is `hw-board-debug-zh`.
+
+   Upgrades leave older directories prefixed with `hardware-agency-agents__` in place. Installing the same role again can expose two entries. For historical releases, use the installer from the same revision as `HARDWARE_AGENCY_REF`.
 
 2. Pick the closest skill for your task from the index below.
 3. Supply the inputs for a specialized skill or select a primary engineering role.
@@ -166,7 +170,7 @@ Choose a task by the material you have and the decision you need. Each skill inc
 
 **Try it**　Give `BOM Audit` the assembly table and the designator list for the same revision. Ask “The total quantity for variant A matches. Why does the assembler still report missing parts? List duplicate and missing positions with source rows.”
 
-Select it with `--lang en --role 'BOM Audit'` or `-Lang en -Role 'BOM Audit'` in PowerShell. Log Analysis Assistant retains its original Embedded Hardware path and installation name.
+Select it with `--lang en --role 'BOM Audit'` or `-Lang en -Role 'BOM Audit'` in PowerShell. Log Analysis Assistant retains its Embedded Hardware source path and display name. Its installation ID is `hw-log-analysis-en`.
 
 ### Optional tool integrations
 
@@ -377,6 +381,6 @@ If you want to add skills, expand domains, refine role boundaries, or improve re
 Before submitting changes, keep these standards in mind:
 
 - Skill names should be clear and role boundaries should be explicit
-- Frontmatter should include at least `name` and `description`
+- Put `name` and `description` in frontmatter and the display name and stages under `metadata`
 - Content should emphasize constraints, workflows, deliverables, and application scope
 - Do not submit internal company materials, customer-sensitive content, or copyrighted assets you do not own

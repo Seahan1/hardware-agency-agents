@@ -1,8 +1,10 @@
 ---
-name: BOM 智能审查
-description: 审查 CSV、XLSX 或工程 BOM 中的位号、数量、DNP、封装及料号。用 KiCad CLI 或嘉立创 EDA MCP 提取装配明细，按需用立创商城 MCP 核对商品、阶梯价和库存。
-color: blue
-stages: schematic, layout, evt, dvt, pvt, production
+name: hw-bom-audit-zh
+description: 核对装配版本、位号、物料和数量，识别非标件与供货风险。用于审查 CSV、XLSX、KiCad 或嘉立创 EDA 的 BOM。
+metadata:
+  display-name: BOM 智能审查
+  color: blue
+  stages: schematic, layout, evt, dvt, pvt, production
 ---
 
 # BOM 智能审查
@@ -36,6 +38,10 @@ kicad-cli sch export bom --variant "A" --fields 'Reference,Value,Footprint,Manuf
 - 例如每板实装 3 颗、生产 100 板且无额外损耗，需求为 300 颗。若返回库存 240 颗，报告当时缺口 60 颗，保留原料号和回查行号。
 
 ## 按位号建立用料明细
+
+按项目选型规范和原厂订货表核对标称值、规格与封装。依据不足时列为“待确认”并指出缺失资料。未入库、未获批准、缺货、冷门或单一来源分别报告，均不能单独判为非标。
+
+发现非标规格、非标封装或定制件时，在报告摘要和对应明细行标注 **⚠️ 非标元器件**，保留源行号、位号、料号或定制规格，说明非标依据、标准方案未满足的指标、采购与替代风险、备选方案和用户确认状态。标准件可满足硬性要求时建议改用标准件。必要性或确认记录缺失时，列为待确认例外。
 
 1. **选定装配版本**。按项目定义分别列出实装、DNP、备选料和状态未知的行。一个替代组仅计算本次选中的物料。辅料、散装件和损耗量按各自计量单位单列。
 2. **展开位号**。只解析位号列中格式已明确的列表和区间。例如项目规定闭区间时，`R01-R03` 展开为 `R01、R02、R03`。先保留每次出现的行号，检查行内重复，再用唯一位号数与单板实装数量核对。拼板先按板实例区分重复编号。

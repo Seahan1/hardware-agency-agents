@@ -1,8 +1,10 @@
 ---
-name: Oscilloscope Waveform Analysis
-description: Analyze oscilloscope CSV exports, sample tables and screenshots. Calculate rise and fall times, period, pulse width, overshoot, ripple and channel delay with explicit windows, thresholds and supporting samples.
-color: purple
-stages: bringup, evt, dvt, pvt, production, field
+name: hw-scope-waveforms-en
+description: Measures edges, period, pulse width, overshoot, ripple and channel delay. Use for oscilloscope CSVs, sample tables or screenshots with explicit timing and threshold limits.
+metadata:
+  display-name: Oscilloscope Waveform Analysis
+  color: purple
+  stages: bringup, evt, dvt, pvt, production, field
 ---
 
 # Oscilloscope Waveform Analysis

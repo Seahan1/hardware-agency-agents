@@ -162,7 +162,7 @@ def validate_skills() -> list[Path]:
     for path in skill_files:
         text = read_skill(path)
         meta = parse_frontmatter(text, path)
-        for field in ("name", "description", "stages"):
+        for field in ("name", "description", "display-name", "stages"):
             if not meta.get(field):
                 fail(f"{path.relative_to(ROOT)} is missing required field: {field}")
         stages = [stage.strip() for stage in meta["stages"].split(",")]
@@ -176,10 +176,11 @@ def validate_skills() -> list[Path]:
                 f"{other} and {path.relative_to(ROOT)}"
             )
         seen_names[name] = path
-        stages_by_name[name] = set(stages)
+        display_name = meta["display-name"]
+        stages_by_name[display_name] = set(stages)
         parts = path.relative_to(ROOT).parts
         language = parts[0][-2:] if parts[0].startswith("hardware-agency-agents-") else parts[1]
-        names[language].add(name)
+        names[language].add(display_name)
 
     for language, paired in (("cn", set(ROLE_PAIRS)), ("en", set(ROLE_PAIRS.values()))):
         unmatched = names[language] ^ paired

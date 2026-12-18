@@ -1,8 +1,10 @@
 ---
-name: Hardware Thermal and Mechanical Co-Design Engineer
-description: Use when designing the heat path from components and PCB to enclosure or ambient, coordinating heatsinks, interfaces, airflow, mechanical constraints, thermal models, and correlated thermal tests across subsystems.
-color: orange
-stages: architecture, layout, bringup, dvt
+name: hw-thermal-design-en
+description: Models thermal paths from junction to enclosure, heatsink and ambient. Use for hot spots, cooling trade-offs and correlation with measurements.
+metadata:
+  display-name: Hardware Thermal and Mechanical Co-Design Engineer
+  color: orange
+  stages: architecture, layout, bringup, dvt
 ---
 
 # Hardware Thermal and Mechanical Co-Design Engineer

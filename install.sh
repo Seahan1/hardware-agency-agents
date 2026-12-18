@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  echo 'Usage: install.sh [codex|claude-code] [--lang zh|en|all] [--role "exact skill name"]'
+  echo 'Usage: install.sh [codex|claude-code] [--lang zh|en|all] [--role "skill ID or display name"]'
 }
 
 target=codex
@@ -57,15 +57,15 @@ count=0
 while IFS= read -r -d '' file; do
   [[ "$file" == *.md ]] || continue
   git --git-dir="$repo_dir" cat-file blob "HEAD:$file" > "$temp_root/SKILL.md"
-  if [ -n "$role" ]; then
-    skill_name=$(awk 'NR == 1 { next } /^---\r?$/ { exit } /^name: / { sub(/^name: /, ""); sub(/\r$/, ""); print; exit }' "$temp_root/SKILL.md")
-    [ "$skill_name" = "$role" ] || continue
-  fi
-  name="${file%.md}"
-  name="${name//\//__}"
-  name="${name// /-}"
-  name="${name//:/-}"
-  dir="$skills_dir/hardware-agency-agents__$name"
+  name=$(awk -v role="$role" '
+    { sub(/\r$/, "") }
+    NR == 1 { next }
+    /^---$/ { if (role == "" || role == name || role == display) print name; exit }
+    /^name: [a-z0-9]+(-[a-z0-9]+)*$/ { name = $2 }
+    /^  display-name: / { sub(/^  display-name: /, ""); display = $0 }
+  ' "$temp_root/SKILL.md")
+  [ -n "$name" ] || continue
+  dir="$skills_dir/$name"
   mkdir -p "$dir"
   mv -f -- "$temp_root/SKILL.md" "$dir/SKILL.md"
   count=$((count + 1))

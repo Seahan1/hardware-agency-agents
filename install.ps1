@@ -49,20 +49,19 @@ try {
         foreach ($entry in $archive.Entries) {
             $relativePath = $entry.FullName
             if (-not $relativePath.EndsWith(".md")) { continue }
-            if ($Role) {
-                $reader = [System.IO.StreamReader]::new($entry.Open())
-                $skillName = $null
-                try {
-                    if ($reader.ReadLine() -eq "---") {
-                        while ($null -ne ($line = $reader.ReadLine()) -and $line -ne "---") {
-                            if ($line.StartsWith("name: ")) { $skillName = $line.Substring(6); break }
-                        }
+            $reader = [System.IO.StreamReader]::new($entry.Open())
+            $skillName = $null
+            $displayName = $null
+            try {
+                if ($reader.ReadLine() -eq "---") {
+                    while ($null -ne ($line = $reader.ReadLine()) -and $line -ne "---") {
+                        if ($line -cmatch '^name: ([a-z0-9]+(?:-[a-z0-9]+)*)$') { $skillName = $Matches[1] }
+                        if ($line -cmatch '^  display-name: (.+)$') { $displayName = $Matches[1] }
                     }
-                } finally { $reader.Dispose() }
-                if ($Role -cne $skillName) { continue }
-            }
-            $name = $relativePath.Substring(0, $relativePath.Length - 3).Replace("/", "__").Replace(" ", "-").Replace(":", "-")
-            $destination = Join-Path $skillsDir ("hardware-agency-agents__" + $name)
+                }
+            } finally { $reader.Dispose() }
+            if (-not $skillName -or ($Role -and $Role -cne $skillName -and $Role -cne $displayName)) { continue }
+            $destination = Join-Path $skillsDir $skillName
             New-Item -ItemType Directory -Path $destination -Force | Out-Null
             [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $destination "SKILL.md"), $true)
             $count++

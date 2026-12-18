@@ -1,8 +1,10 @@
 ---
-name: Hardware Design for Test Engineer
-description: Use when designing board-level test access, observability, isolation and fault coverage before layout release, including ICT and functional test access; use Automated Test Hardware Engineer for fixtures, instruments, scripts and production test platforms.
-color: green
-stages: schematic, layout, production
+name: hw-design-for-test-en
+description: Plans ICT, FCT and boundary-scan access. Use before layout release to find faults that cannot be observed, stimulated or isolated.
+metadata:
+  display-name: Hardware Design for Test Engineer
+  color: green
+  stages: schematic, layout, production
 ---
 
 # Hardware Design for Test Engineer

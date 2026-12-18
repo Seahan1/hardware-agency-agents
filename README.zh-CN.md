@@ -62,7 +62,11 @@
 
    安装到 Claude Code 时运行 `.\install.ps1 claude-code`。设置 `HARDWARE_AGENCY_REF` 可以指定分支或标签。
 
-   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配文档开头的 `name`，适用于工程角色、设计评审和专项 Skill。省略角色参数时安装所选语言的全部 Skill。省略两个筛选参数时安装全部中英文 Skill。安装后重启对应的 Agent。
+   `--lang` / `-Lang` 可选 `zh`、`en` 或 `all`。`--role` / `-Role` 精确匹配显示名（如 `高速PCB工程师`）或标识符（如 `hw-high-speed-pcb-zh`）。省略角色参数时安装所选语言的全部 Skill。省略两个筛选参数时安装全部中英文 Skill。
+
+   仓库保留按领域组织的 Markdown 源文件。两套安装器按 `name` 创建目录。例如在 Claude Code 中，中文版板级调试安装到 `~/.claude/skills/hw-board-debug-zh/SKILL.md`。重启后可输入 `/hw-board-debug-zh 分析这次外设启动时的复位记录`。英文版使用 `hw-board-debug-en`。
+
+   升级时，安装器保留旧版 `hardware-agency-agents__` 前缀目录，重复安装同一角色可能出现两个入口。安装历史版本请使用同一版本的安装脚本和 `HARDWARE_AGENCY_REF`。
 
 2. 先从下面索引里找到最接近你任务的 skill。
 3. 按专项 Skill 的输入要求提供资料，或选择一个主工程角色。
@@ -166,7 +170,7 @@ hardware-agency-agents/
 
 **试用示例**　把装配表和同版位号清单交给 `BOM 智能审查`，提出“选项 A 的数量合计正确，为什么贴片厂仍报缺件？请列出重复和缺失的位号，标明来源行号。”
 
-按名称安装时可用 `--lang zh --role 'BOM 智能审查'` 或 PowerShell 的 `-Lang zh -Role 'BOM 智能审查'`。日志分析助手沿用原来的嵌入式硬件目录和安装名。
+按名称安装时可用 `--lang zh --role 'BOM 智能审查'` 或 PowerShell 的 `-Lang zh -Role 'BOM 智能审查'`。日志分析助手保留原来的嵌入式硬件源码路径和角色名，安装标识符为 `hw-log-analysis-zh`。
 
 ### 可选工具接入
 
@@ -377,7 +381,7 @@ codex mcp list
 建议优先保证以下一致性：
 
 - skill 名称清晰且岗位边界明确
-- frontmatter 至少包含 `name` 与 `description`
+- frontmatter 使用 `name` 和 `description`，在 `metadata` 下记录显示名和适用阶段
 - 内容强调约束、流程、交付物和适用场景，而不是泛化定义
 - 不提交公司内部资料、客户敏感信息或受版权限制的内容
 
