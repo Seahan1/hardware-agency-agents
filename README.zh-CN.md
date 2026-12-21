@@ -75,7 +75,7 @@
 
 推荐起点：
 
-- 板级实现：`PCB硬件工程师`
+- 板级实现：[PCB硬件工程师 · 嘉立创 EDA 实例与操作指南](./pcb/README.zh-CN.md)
 - STM32 控制板：`STM32硬件工程师`
 - 电源设计：`电源硬件工程师`
 - EMC 与整改：`EMC硬件工程师`
@@ -139,6 +139,10 @@ hardware-agency-agents/
 │   ├── 通信与接口方向/
 │   ├── 系统架构与需求方向/
 │   └── 热设计与结构协同方向/
+├── pcb/
+│   ├── README.md
+│   ├── README.zh-CN.md
+│   └── scripts/
 ├── hardware-specialized-skills/
 │   ├── en/
 │   └── cn/
@@ -205,7 +209,7 @@ codex mcp list
 | [硬件可测试性工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/%E7%A1%AC%E4%BB%B6%E5%8F%AF%E6%B5%8B%E8%AF%95%E6%80%A7%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 投板前测试访问、可观测性、故障覆盖与 ICT/FCT 接口约束 |
 | [PCB Layout工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%20Layout%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 布局布线设计与约束管理，强调层叠、阻抗、过孔与回流路径 |
 | [PCB封装库工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%E5%B0%81%E8%A3%85%E5%BA%93%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 器件封装库、焊盘规则、3D 模型与标准化命名体系建设 |
-| [PCB硬件工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 从原理图到 PCB 落地的板级实现总角色，兼顾 SI、PI、EMC、DFM 与资料输出 |
+| [PCB硬件工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/PCB%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | [嘉立创 EDA 专业版实操](./pcb/README.zh-CN.md) · 布局布线、设计审查、Gerber 导出，经授权进入 PCB 下单确认页 |
 | [SI/PI工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/SIPI%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | 信号完整性与电源完整性建模、仿真、定位与整改 |
 | [射频硬件工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/%E5%B0%84%E9%A2%91%E7%A1%AC%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | RF 前端、阻抗匹配、天线协同与射频调试 |
 | [硬件工艺工程师](./hardware-agency-agents-cn/PCB%20%E4%B8%8E%E6%9D%BF%E7%BA%A7%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%90%91/%E7%A1%AC%E4%BB%B6%E5%B7%A5%E8%89%BA%E5%B7%A5%E7%A8%8B%E5%B8%88.md) | SMT/DIP、焊接工艺、制造导入与失效协同 |

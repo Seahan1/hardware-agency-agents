@@ -75,7 +75,7 @@ This repository is inspired by the organizational clarity of strong skill librar
 
 Suggested starting points:
 
-- Board implementation: `PCB Hardware Engineer`
+- Board implementation: [PCB Hardware Engineer · JLCEDA Pro example and guide](./pcb/README.md)
 - STM32 boards: `STM32 Hardware Engineer`
 - Power design: `Power Hardware Engineer`
 - EMC and corrective action: `EMC Hardware Engineer`
@@ -139,6 +139,10 @@ hardware-agency-agents/
 │   ├── 通信与接口方向/
 │   ├── 系统架构与需求方向/
 │   └── 热设计与结构协同方向/
+├── pcb/
+│   ├── README.md
+│   ├── README.zh-CN.md
+│   └── scripts/
 ├── hardware-specialized-skills/
 │   ├── en/
 │   └── cn/
@@ -205,7 +209,7 @@ These three skills read the design and generate analysis files. Catalog queries 
 | [Hardware Design for Test Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/Hardware%20Design%20for%20Test%20Engineer.md) | Board-side test access, observability, fault coverage, and ICT/FCT interface constraints before release |
 | [PCB Layout Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Layout%20Engineer.md) | Layout and routing quality, stackup planning, constraints, impedance, vias, and return paths |
 | [PCB Footprint Library Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Footprint%20Library%20Engineer.md) | Footprint library quality, pad rules, 3D models, and naming standards |
-| [PCB Hardware Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Hardware%20Engineer.md) | End-to-end board implementation from schematic to manufacturable PCB with SI, PI, EMC, DFM, and outputs |
+| [PCB Hardware Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/PCB%20Hardware%20Engineer.md) | [JLCEDA Pro workflow](./pcb/README.md) · Place and route, review the design, export Gerbers and open the PCB order page with permission |
 | [SI/PI Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/SI-PI%20Engineer.md) | Signal integrity and power integrity modeling, simulation, diagnosis, and correction |
 | [RF Hardware Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/RF%20Hardware%20Engineer.md) | RF front-end implementation, impedance matching, antenna coordination, and RF debug |
 | [Hardware Process Engineer](./hardware-agency-agents-en/PCB%20and%20Board-Level%20Implementation/Hardware%20Process%20Engineer.md) | SMT/DIP process, manufacturing introduction, and process coordination |

@@ -52,6 +52,7 @@ repo_url="${HARDWARE_AGENCY_REPOSITORY:-https://github.com/Seahan1/hardware-agen
 repo_ref="${HARDWARE_AGENCY_REF:-main}"
 git clone --bare --branch "$repo_ref" --depth 1 "$repo_url" "$repo_dir"
 git --git-dir="$repo_dir" ls-tree -r -z --name-only HEAD -- "${roots[@]}" > "$temp_root/paths"
+pcb_tool=$(git --git-dir="$repo_dir" ls-tree --name-only HEAD -- pcb/scripts/pcb.mjs)
 
 count=0
 while IFS= read -r -d '' file; do
@@ -68,6 +69,10 @@ while IFS= read -r -d '' file; do
   dir="$skills_dir/$name"
   mkdir -p "$dir"
   mv -f -- "$temp_root/SKILL.md" "$dir/SKILL.md"
+  if [[ -n "$pcb_tool" && ( "$name" == hw-pcb-implementation-zh || "$name" == hw-pcb-implementation-en ) ]]; then
+    mkdir -p "$dir/scripts"
+    git --git-dir="$repo_dir" cat-file blob "HEAD:$pcb_tool" > "$dir/scripts/pcb.mjs"
+  fi
   count=$((count + 1))
 done < "$temp_root/paths"
 

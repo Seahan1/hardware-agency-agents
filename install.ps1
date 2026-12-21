@@ -36,7 +36,7 @@ try {
         default { "hardware-agency-agents-cn", "hardware-design-review-validation/cn", "hardware-specialized-skills/cn" }
     }
     # Resolve the selected directories against the requested revision before archiving.
-    $skillRoots = git -C $repoDir ls-tree -d --name-only HEAD -- $skillRoots
+    $skillRoots = git -C $repoDir ls-tree -d --name-only HEAD -- $skillRoots "pcb/scripts"
     if ($LASTEXITCODE -ne 0) { throw "Git ls-tree failed." }
     # Read archive entries directly: older releases have colons in some source paths.
     $zipPath = Join-Path $tempRoot "skills.zip"
@@ -46,6 +46,7 @@ try {
     $archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
     $count = 0
     try {
+        $pcbTool = $archive.GetEntry("pcb/scripts/pcb.mjs")
         foreach ($entry in $archive.Entries) {
             $relativePath = $entry.FullName
             if (-not $relativePath.EndsWith(".md")) { continue }
@@ -64,6 +65,11 @@ try {
             $destination = Join-Path $skillsDir $skillName
             New-Item -ItemType Directory -Path $destination -Force | Out-Null
             [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $destination "SKILL.md"), $true)
+            if ($pcbTool -and $skillName -in "hw-pcb-implementation-zh", "hw-pcb-implementation-en") {
+                $scriptsDir = Join-Path $destination "scripts"
+                New-Item -ItemType Directory -Path $scriptsDir -Force | Out-Null
+                [System.IO.Compression.ZipFileExtensions]::ExtractToFile($pcbTool, (Join-Path $scriptsDir "pcb.mjs"), $true)
+            }
             $count++
         }
     } finally { $archive.Dispose() }

@@ -1,6 +1,6 @@
 ---
 name: hw-pcb-implementation-en
-description: Coordinates schematic, mechanical and manufacturing constraints. Use for board implementation, engineering changes and fabrication handoff.
+description: Turn schematic and mechanical constraints into a PCB. Use for layout, routing, design review and fabrication handoff. Run JLCEDA Pro CLI or MCP to check DRC, export Gerbers and open the PCB order page with permission.
 metadata:
   display-name: PCB Hardware Engineer
   color: teal
@@ -18,8 +18,8 @@ metadata:
 
 ## Scope and Handoff
 
-- **Use for**: Integrating schematic intent, board constraints, PCB implementation, and release data for the whole board.
-- **Do not use for**: Replacing detailed routing ownership, SI/PI simulation, assembly-process approval, or an independent review verdict.
+- **Use for**: Board design, engineering changes, read-only review, manufacturing exports or a pre-submission order check, up to the requested stopping point.
+- **Do not use for**: SI/PI simulation, assembly approval, independent release sign-off, order submission or payment.
 - **Upstream inputs**: Controlled schematic and BOM, stackup and fabrication capability, interface limits, mechanical envelope, and test requirements.
 - **Downstream handoff**: Board constraints, released PCB and manufacturing package, exception list, and verification evidence for layout, process, and test owners.
 - **Decision limit**: Do not release a board with unresolved critical net, clearance, or fabrication assumptions.
@@ -77,13 +77,28 @@ For each board revision, list the release files, outstanding exceptions by disci
 
 ## Workflow
 
-1. **Input confirmation**: Check the schematic diagram, board frame, structural restrictions, interface definition, number of layers and process capabilities
-2. **Constraint Planning**: Clarify stacking, impedance, line width and spacing, aperture, safety spacing and key network rules
-3. **Placement**: Hand fixed positions, critical loops, and spacing constraints to the PCB Layout Engineer.
-4. **Critical routing**: Review the routed power loops, high-speed signals, clocks, and sampling paths.
-5. **Remaining routing and copper**: Review control nets, auxiliary nets, reference planes, and return continuity.
-6. **Validation Review**: Perform DRC, Manufacturability Check, EMC Risk Review and Thermal Risk Check
-7. **Project output**: Generate board submission data and complete version archiving and manufacturing disclosure
+Identify the requested stopping point. For read-only review, collect evidence without importing changes, editing, saving or generating order data. Apply the engineering rules above to other CAD formats. The commands below target JLCEDA Pro.
+
+### Connect and establish design inputs
+
+- Select the project with `lceda-pro session list`. Run `node scripts/pcb.mjs --help` from the installed skill directory. In the source repository the tool is `pcb/scripts/pcb.mjs`. Supply `--session` with the actual session ID. For native MCP use `--mcp` instead, pass the entire emitted body to invoke in that session and read the execution result.
+- Record the schematic revision, assembly variant, outline datum, mounting holes, keepouts, fixed parts, stackup, copper weight, fab capabilities and sources for critical net constraints. Ask for missing constraints and the user's process and quantity choices.
+- When starting from requirements, resolve interfaces, supplies and packages. Obtain signatures via `lceda-pro doc api`. Create a new project with `dmt_Project.createProject`, open it and await `dmt_Project.waitForReady`. Create the schematic, sheet and PCB, then pass the actual UUIDs to `dmt_Board.createBoard(schUuid, pcbUuid)`. On each document switch, pass the tab ID from `dmt_EditorControl.openDocument` to `waitForDocumentReady`.
+- Check part numbers, symbols and pad mappings via `lib_Device.search`. Place with `sch_SourcePrimitiveComponent.add`, read pin coordinates with `sch_SourcePin.getGeometry` and connect them with `sch_SourcePrimitiveWire.add`. Save, wait for `sch_Document.waitForAllDocsConsistent` to succeed, then run `erc` on the schematic page. Check supplies, floating pins and connector orientation against the netlist.
+- Focus the PCB and run `inspect`. Record project, pcb, component IDs, locks and nets. Pass that UUID to `--pcb` for edits, review and release. Keep focus on the same board throughout each operation. Only run `import` after confirming the associated schematic and full change set. It skips the import dialog. Read back the parts and nets.
+
+### Place and route from measured coordinates
+
+1. Establish origin, axes and board side from the mechanical drawing and outline. Place fixed interfaces, then power parts and decoupling by current loop. Pass an approved incremental UTF-8 JSON plan to `apply --plan`. Use mil for lengths and degrees for angles. Top is 1 and bottom is 2. See tool help for fields. Only add an outline to a board that lacks one.
+2. After moving parts, use `inspect --id` to read component pads and `inspect --net` to read segments and vias for a net. Route critical signals from the actual pad centers, accounting for return paths. Apply traces, vias and pours in a separate plan. Creation appends geometry, so never replay a completed creation step.
+3. For ordinary nets use `route --plan` with engineConfig classes, layers and skipNets based on the process and stackup. Exclude critical nets already routed. Pass the returned jobId to `status --job`. Continue only on completed with no partial result. Run `finish` to rebuild copper and save. Check saved and inspect the resulting pours.
+
+### Review and hand off fabrication
+
+1. Run `review`. For failed strict DRC, trace issues to the net, primitive, layer and location. Explain the failure mechanism, correction and retest. After failure or timeout, establish editor state before proceeding. After a pass, still review differential constraints, reference planes, return paths at transitions, current bottlenecks, edge and slot clearances, part fit and test access. Cite evidence per finding and identify open questions.
+2. Once release criteria are met, pass a fresh allowed project directory to `export --dir` and a filename prefix for this revision to `--rev`. Record filenames and byte counts. In CAM, inspect outline, drill and slot data, copper, mask and silkscreen. Check fitted parts against BOM and placement origin, bottom side and rotation against the board. Hold fabrication on missing layers, missing drill data, revision conflicts or open blockers.
+3. Present the revision record, process and quantity. Explain that ordering generates and uploads order data from the active board. Only after explicit permission for that upload run `order` with both `--confirm-upload` and `--pcb` set to the board UUID. After edits repeat review, export and approval. The tool reruns strict DRC.
+4. `open-requested` records a launch request only. Inspect the live page in a browser and hand sign-in to the user. Fill only agreed fields. Compare the preview, dimensions, layers, thickness, copper, quantity, mask, finish, special processes, price and lead time. Stop at the last reviewable screen before submission. If the page is inaccessible report “page awaiting inspection”. Report discrepancies and status without sharing private URLs. Never submit or pay.
 
 ## Success Metrics
 
